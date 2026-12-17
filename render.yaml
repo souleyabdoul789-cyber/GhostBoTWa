@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: ghost-whatsapp
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    dockerfilePath: lib/Dockerfile
+    envVars:
+      - key: PUBLIC_MODE
+        value: "true"
+      - key: MAX_TENANTS
+        value: "4"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_API_KEY_2
+        sync: false
+      - key: GROQ_API_KEY_3
+        sync: false
+      - key: WEB_TOKEN
+        sync: false
+      - key: SESSION_ID
+        value: ""
+      - key: OWNER_NUMBER
+        value: ""
+      - key: BOT_NAME
+        value: "Ghost"
+      - key: BOT_OWNER
+        value: "G-SOCIETY"
+      - key: PAIRING_NUMBER
+        value: ""
+      - key: GHOST_API_URL
+        value: ""
+      - key: GHOST_API_KEY
+        value: ""
+      - key: GHOST_MEMORY_DAYS
+        value: "30"
+      - key: GHOST_MEMORY_MAX_TURNS
+        value: "12"
+      - key: COMMAND_MODE
+        value: "public"
+      - key: TIMEZONE
+        value: "Africa/Niamey"
+      - key: MONGO_URL
+        value: ""
+      - key: POSTGRES_URL
+        value: ""
+      - key: MYSQL_URL
+        value: ""
+      - key: DB_URL
+        value: ""
+    startCommand: npm run start:optimized

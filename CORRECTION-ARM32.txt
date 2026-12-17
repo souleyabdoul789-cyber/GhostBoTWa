@@ -1,0 +1,9 @@
+GHOST 0.8.4 — CORRECTION ARM32 / GROQ
+
+Cette version utilise Groq comme cerveau distant par défaut : elle ne compile pas llama.cpp et ne télécharge pas de modèle GGUF pour fonctionner en mode Groq.
+
+Prérequis Termux : Node.js LTS, Python, make, clang, pkg-config et FFmpeg. Les modules natifs (notamment better-sqlite3) doivent encore être compilés correctement sur l’appareil ARM32.
+
+L’architecture ARM32 est détectée, mais cette archive n’a pas été installée ni appairée sur un vrai téléphone pendant la vérification. Si npm échoue à compiler un module natif, conserver l’erreur complète et ne pas forcer des mises à niveau de dépendances.
+
+Le mode GGUF/llama.cpp reste expérimental et séparé du chemin Groq. Ne télécharge pas de modèle GGUF lorsque GHOST_BRAIN_MODE=groq.

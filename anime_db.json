@@ -1,0 +1,728 @@
+[
+  {
+    "anime": "Naruto",
+    "question": "Quel est le nom du démon renard à neuf queues scellé dans Naruto ?",
+    "options": {"A": "Shukaku", "B": "Matatabi", "C": "Kurama", "D": "Gyuki"},
+    "answer": "C"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Qui est le créateur de la technique Rasengan ?",
+    "options": {"A": "Kakashi Hatake", "B": "Minato Namikaze", "C": "Jiraiya", "D": "Naruto Uzumaki"},
+    "answer": "B"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Quel est le village natal de Naruto Uzumaki ?",
+    "options": {"A": "Village de la Feuille", "B": "Village du Sable", "C": "Village du Brouillard", "D": "Village de la Pierre"},
+    "answer": "A"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Quel est le Sharingan ultime maîtrisé par Sasuke Uchiha ?",
+    "options": {"A": "Byakugan", "B": "Rinnegan", "C": "Mangekyō Sharingan", "D": "Tenseigan"},
+    "answer": "C"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Qui a tué le clan Uchiha presque entièrement ?",
+    "options": {"A": "Madara Uchiha", "B": "Obito Uchiha", "C": "Itachi Uchiha", "D": "Danzo Shimura"},
+    "answer": "C"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Comment s'appelle le maître de Naruto qui lui enseigne le Rasengan ?",
+    "options": {"A": "Kakashi", "B": "Iruka", "C": "Jiraiya", "D": "Minato"},
+    "answer": "C"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Quel est le rang le plus élevé parmi les ninjas dans Naruto ?",
+    "options": {"A": "Jonin", "B": "Chunin", "C": "Kage", "D": "Anbu"},
+    "answer": "C"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Quel est le nom de l'organisation criminelle dont fait partie Itachi ?",
+    "options": {"A": "Akatsuki", "B": "Anbu", "C": "Les Sept Ninjas", "D": "Otogakure"},
+    "answer": "A"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Quelle technique Naruto utilise-t-il pour créer des clones identiques à lui ?",
+    "options": {"A": "Substitution", "B": "Kage Bunshin no Jutsu", "C": "Henge no Jutsu", "D": "Kawarimi"},
+    "answer": "B"
+  },
+  {
+    "anime": "Naruto",
+    "question": "Qui est le père de Naruto Uzumaki ?",
+    "options": {"A": "Jiraiya", "B": "Hiruzen Sarutobi", "C": "Minato Namikaze", "D": "Fugaku Uchiha"},
+    "answer": "C"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Quel est le niveau de puissance maximum atteint par Goku dans DBZ ?",
+    "options": {"A": "Super Saiyan 2", "B": "Super Saiyan 3", "C": "Super Saiyan God", "D": "Super Saiyan 4"},
+    "answer": "B"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Qui est le père biologique de Goku ?",
+    "options": {"A": "Vegeta", "B": "Bardock", "C": "Raditz", "D": "Nappa"},
+    "answer": "B"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Quel est le nom de la planète d'origine des Saiyans ?",
+    "options": {"A": "Namek", "B": "Frieza", "C": "Vegeta", "D": "Kanassa"},
+    "answer": "C"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Qui a créé les Dragon Balls sur Terre ?",
+    "options": {"A": "Kami", "B": "Dende", "C": "Bulma", "D": "Muten Roshi"},
+    "answer": "A"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Quel personnage dit la célèbre phrase 'C'est la fin !' avant d'être battu ?",
+    "options": {"A": "Cell", "B": "Freezer", "C": "Buu", "D": "Raditz"},
+    "answer": "B"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Comment s'appelle la technique de fusion entre Goku et Vegeta ?",
+    "options": {"A": "Kamehameha", "B": "Galick Gun", "C": "Potara", "D": "Fusion Dance"},
+    "answer": "C"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Qui est le premier à devenir Super Saiyan dans l'arc Namek ?",
+    "options": {"A": "Vegeta", "B": "Gohan", "C": "Goku", "D": "Future Trunks"},
+    "answer": "C"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Quel est le nom du fils de Goku qui bat Cell en Super Saiyan 2 ?",
+    "options": {"A": "Goten", "B": "Gohan", "C": "Gotenks", "D": "Vegito"},
+    "answer": "B"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Combien de boules de cristal faut-il réunir pour invoquer le Dragon Shenron ?",
+    "options": {"A": "5", "B": "6", "C": "7", "D": "9"},
+    "answer": "C"
+  },
+  {
+    "anime": "Dragon Ball Z",
+    "question": "Quel est le nom de l'attaque signature de Vegeta ?",
+    "options": {"A": "Kamehameha", "B": "Final Flash", "C": "Galick Gun", "D": "Big Bang Attack"},
+    "answer": "C"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Quel est le nom du Fruit du Démon mangé par Luffy ?",
+    "options": {"A": "Mera Mera no Mi", "B": "Gomu Gomu no Mi", "C": "Ope Ope no Mi", "D": "Hito Hito no Mi"},
+    "answer": "B"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Comment s'appelle le cuisinier de l'équipage du Chapeau de Paille ?",
+    "options": {"A": "Zoro", "B": "Usopp", "C": "Sanji", "D": "Franky"},
+    "answer": "C"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Quel est le rêve ultime de Monkey D. Luffy ?",
+    "options": {"A": "Devenir le meilleur sabreur", "B": "Trouver le One Piece et devenir Roi des Pirates", "C": "Retrouver son frère Ace", "D": "Voyager autour du monde"},
+    "answer": "B"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Qui est le médecin de l'équipage du Chapeau de Paille ?",
+    "options": {"A": "Robin", "B": "Nami", "C": "Chopper", "D": "Brook"},
+    "answer": "C"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Comment s'appelle le père de Luffy, grand criminel recherché par le gouvernement ?",
+    "options": {"A": "Garp", "B": "Dragon", "C": "Whitebeard", "D": "Roger"},
+    "answer": "B"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Quel est le nom de l'épée légendaire que Zoro convoite depuis l'enfance ?",
+    "options": {"A": "Shusui", "B": "Enma", "C": "Yoru", "D": "Wado Ichimonji"},
+    "answer": "C"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Qui a mangé le Fruit Mera Mera no Mi (Fruit du Feu) avant Sabo ?",
+    "options": {"A": "Luffy", "B": "Ace", "C": "Shanks", "D": "Akainu"},
+    "answer": "B"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Dans quelle ville Nami a-t-elle grandi sous la domination d'Arlong ?",
+    "options": {"A": "Loguetown", "B": "Cocoyasi Village", "C": "Alabasta", "D": "Skypiea"},
+    "answer": "B"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Quel est le nom du bateau principal de l'équipage du Chapeau de Paille (version Franky) ?",
+    "options": {"A": "Going Merry", "B": "Oro Jackson", "C": "Thousand Sunny", "D": "Moby Dick"},
+    "answer": "C"
+  },
+  {
+    "anime": "One Piece",
+    "question": "Qui est l'amiral au Haki de l'Observation le plus développé dans la Marine ?",
+    "options": {"A": "Akainu", "B": "Kizaru", "C": "Fujitora", "D": "Aokiji"},
+    "answer": "C"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Dans quelle classe Kiyotaka Ayanokōji est-il placé au début de la série ?",
+    "options": {"A": "Classe A", "B": "Classe B", "C": "Classe C", "D": "Classe D"},
+    "answer": "D"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel est le nom de la présidente de la Classe D au début de la série ?",
+    "options": {"A": "Suzune Horikita", "B": "Kikyo Kushida", "C": "Arisu Sakayanagi", "D": "Honami Ichinose"},
+    "answer": "A"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quelle monnaie spéciale est utilisée dans l'école pour les privilèges des élèves ?",
+    "options": {"A": "S-Points", "B": "Class Points", "C": "Merit Points", "D": "School Coins"},
+    "answer": "B"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel est le nom du lycée d'élite où se déroule la série ?",
+    "options": {"A": "Kunugigaoka", "B": "Koudo Ikusei Senior High", "C": "Ouran High", "D": "Shujin Academy"},
+    "answer": "B"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Qui est le leader secret de la Classe A, connu pour sa froideur stratégique ?",
+    "options": {"A": "Ryuen Kakeru", "B": "Koenji Rokusuke", "C": "Arisu Sakayanagi", "D": "Manabu Horikita"},
+    "answer": "C"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel personnage est le frère de Suzune Horikita et ancien président du conseil étudiant ?",
+    "options": {"A": "Kiyotaka Ayanokōji", "B": "Manabu Horikita", "C": "Ken Sudou", "D": "Kakeru Ryuen"},
+    "answer": "B"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "D'où vient Ayanokōji, et quelle institution l'a formé depuis l'enfance ?",
+    "options": {"A": "Une école militaire secrète", "B": "La Chambre Blanche", "C": "Un orphelinat gouvernemental", "D": "L'Académie Sakayanagi"},
+    "answer": "B"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel élève de la Classe D cache une double personnalité sombre malgré son apparence angélique ?",
+    "options": {"A": "Suzune Horikita", "B": "Airi Sakura", "C": "Kikyo Kushida", "D": "Haruka Hasebe"},
+    "answer": "C"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel est l'objectif principal que les classes cherchent à atteindre dans cette école ?",
+    "options": {"A": "Obtenir les meilleures notes aux examens", "B": "Monter en Classe A pour obtenir la liberté totale", "C": "Gagner le plus de points sportifs", "D": "Devenir président du conseil étudiant"},
+    "answer": "B"
+  },
+  {
+    "anime": "Classroom of the Elite",
+    "question": "Quel est le score officiel d'Ayanokōji à tous les tests internes de la Chambre Blanche ?",
+    "options": {"A": "90/100", "B": "95/100", "C": "99/100", "D": "100/100"},
+    "answer": "D"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Comment s'appelle le cahier magique permettant de tuer quiconque dont on écrit le nom ?",
+    "options": {"A": "Life Book", "B": "Death Note", "C": "Shadow Diary", "D": "God's Notebook"},
+    "answer": "B"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Quel est le vrai nom du détective mystérieux 'L' ?",
+    "options": {"A": "Lawliet", "B": "Lind L. Tailor", "C": "L Lawliet", "D": "Ryuzaki Lawliet"},
+    "answer": "C"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Quel est le nom du Shinigami qui laisse tomber son Death Note dans le monde des humains ?",
+    "options": {"A": "Rem", "B": "Sidoh", "C": "Gelus", "D": "Ryuk"},
+    "answer": "D"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Quel est le pseudonyme utilisé par Light Yagami pour son projet de purification du monde ?",
+    "options": {"A": "God", "B": "Kira", "C": "Zero", "D": "Messiah"},
+    "answer": "B"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Quelle condition faut-il respecter pour tuer quelqu'un avec le Death Note ?",
+    "options": {"A": "Connaître son adresse", "B": "Avoir son sang", "C": "Connaître son vrai nom et son visage", "D": "Écrire son nom en japonais uniquement"},
+    "answer": "C"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Qui remplace L après sa mort pour traquer Kira ?",
+    "options": {"A": "Near et Mello", "B": "Watari et Near", "C": "Mello seul", "D": "Near seul"},
+    "answer": "A"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Quel est le fruit préféré de Ryuk ?",
+    "options": {"A": "Les oranges", "B": "Les pommes", "C": "Les fraises", "D": "Les raisins"},
+    "answer": "B"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Combien de temps une personne dont le nom est écrit dans le Death Note a-t-elle par défaut pour mourir ?",
+    "options": {"A": "30 secondes", "B": "1 minute", "C": "40 secondes", "D": "2 minutes"},
+    "answer": "C"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Que se passe-t-il si on touche le Death Note d'un Shinigami ?",
+    "options": {"A": "On meurt immédiatement", "B": "On peut voir les Shinigami", "C": "On hérite du Death Note", "D": "On perd la mémoire"},
+    "answer": "B"
+  },
+  {
+    "anime": "Death Note",
+    "question": "Qui tue finalement Light Yagami à la fin de la série ?",
+    "options": {"A": "Near", "B": "Mello", "C": "Ryuk", "D": "La police"},
+    "answer": "C"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Comment s'appelle la protagoniste principale de High Rise Invasion ?",
+    "options": {"A": "Mayuko Nise", "B": "Yuri Honjo", "C": "Kuon Shinzaki", "D": "Rika Honjo"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Que portent les mystérieux ennemis qui attaquent les survivants dans les buildings ?",
+    "options": {"A": "Des casques de chevalier", "B": "Des masques de clown", "C": "Des masques blancs", "D": "Des masques de démons"},
+    "answer": "C"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Quel est l'objectif ultime du monde des buildings flottants ?",
+    "options": {"A": "Survivre le plus longtemps possible", "B": "Créer un Dieu parmi les humains", "C": "Trouver une sortie vers le monde réel", "D": "Vaincre le masque suprême"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Quel est le nom du frère de Yuri qu'elle cherche désespérément à retrouver ?",
+    "options": {"A": "Kazuma", "B": "Rika", "C": "Sniper Mask", "D": "Tenma"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Quel masque Yuri finit-elle par dominer et mettre de son côté ?",
+    "options": {"A": "Masque du Bourreau", "B": "Sniper Mask", "C": "Masque du Chef", "D": "Masque de l'Ange"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Quelle est l'arme principale utilisée par Sniper Mask ?",
+    "options": {"A": "Une épée", "B": "Un couteau", "C": "Un fusil de sniper", "D": "Un arc"},
+    "answer": "C"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Qui est Kuon Shinzaki dans le monde des buildings ?",
+    "options": {"A": "Une masque ennemie", "B": "Une candidate au statut de Dieu", "C": "La petite amie de Rika", "D": "La créatrice des masques"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Comment les masques sont-ils généralement programmés à tuer les humains ?",
+    "options": {"A": "En les poussant des toits", "B": "En les décapitant avec des haches", "C": "En les étranglant", "D": "En les infectant"},
+    "answer": "A"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Quelle capacité spéciale Yuri développe-t-elle au fil de la série ?",
+    "options": {"A": "La télékinésie", "B": "Le contrôle des masques", "C": "La super-vitesse", "D": "L'invisibilité"},
+    "answer": "B"
+  },
+  {
+    "anime": "High Rise Invasion",
+    "question": "Comment s'appelle la camarade de Yuri qui devient son alliée proche, anciennement masque ?",
+    "options": {"A": "Kuon", "B": "Mayuko Nise", "C": "Yayoi", "D": "Haruka"},
+    "answer": "B"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "En quoi Satoru Mikami se réincarne-t-il après sa mort ?",
+    "options": {"A": "Un gobelin", "B": "Un dragon", "C": "Un slime", "D": "Un loup-garou"},
+    "answer": "C"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel est le nom que le dragon Verudora donne au slime protagoniste ?",
+    "options": {"A": "Rimuru Tempest", "B": "Milim Nava", "C": "Benimaru", "D": "Shion"},
+    "answer": "A"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quelle est la capacité unique et principale de Rimuru ?",
+    "options": {"A": "La magie du feu", "B": "Predator (Prédateur) — absorber et copier les capacités", "C": "La téléportation", "D": "Le contrôle du temps"},
+    "answer": "B"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel nom Rimuru donne-t-il à sa nation fondée avec les gobelins et les loups ?",
+    "options": {"A": "Empire Tempest", "B": "Royaume de Jura", "C": "Jura Tempest Federation", "D": "Alliance des Monstres"},
+    "answer": "C"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Qui est le dragon ancien emprisonné que Rimuru rencontre en premier dans la grotte ?",
+    "options": {"A": "Milim Nava", "B": "Veldora Tempest", "C": "Guy Crimson", "D": "Ramiris"},
+    "answer": "B"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel est le titre que Rimuru obtient lorsqu'il devient un Demon Lord ?",
+    "options": {"A": "Roi des Slimes", "B": "Seigneur des Tempêtes", "C": "True Demon Lord", "D": "Grand Monarque"},
+    "answer": "C"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Comment s'appelle la secrétaire de Rimuru, une ogresse aux cheveux violets ?",
+    "options": {"A": "Shuna", "B": "Shion", "C": "Milim", "D": "Treyni"},
+    "answer": "B"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel humain Rimuru nomme-t-il avant sa mort, déclenchant sa transformation en Demon Lord ?",
+    "options": {"A": "Shizu", "B": "Shion", "C": "Gobta", "D": "Benimaru"},
+    "answer": "B"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel Demon Lord est décrit comme la fille du Roi Dragon et est considérée parmi les plus puissants ?",
+    "options": {"A": "Karion", "B": "Frey", "C": "Milim Nava", "D": "Clayman"},
+    "answer": "C"
+  },
+  {
+    "anime": "Tensei Shitara Slime Datta Ken",
+    "question": "Quel est le nom de la compétence ultime que Rimuru obtient après être devenu un True Demon Lord ?",
+    "options": {"A": "Great Sage", "B": "Predator", "C": "Raphael, Lord of Wisdom", "D": "Veldora Core"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Comment s'appelle le protagoniste principal de Kaiju No. 8 ?",
+    "options": {"A": "Soshiro Hoshina", "B": "Kafka Hibino", "C": "Kikoru Shinomiya", "D": "Isao Shinomiya"},
+    "answer": "B"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quelle transformation Kafka Hibino subit-il au début de la série ?",
+    "options": {"A": "Il devient un super-soldat", "B": "Un petit Kaiju entre en lui et lui donne des pouvoirs", "C": "Il reçoit une armure extraterrestre", "D": "Il est mordu par un Kaiju"},
+    "answer": "B"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel est le rêve de Kafka depuis son enfance partagé avec Mina Ashiro ?",
+    "options": {"A": "Devenir scientifique spécialisé en Kaiju", "B": "Rejoindre la Force de Défense contre les Kaiju", "C": "Créer une arme anti-Kaiju", "D": "Fuir le Japon pour l'étranger"},
+    "answer": "B"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel est le numéro officiel donné à Kafka par le gouvernement lorsqu'il est identifié comme Kaiju ?",
+    "options": {"A": "Kaiju No. 7", "B": "Kaiju No. 9", "C": "Kaiju No. 8", "D": "Kaiju No. 10"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Comment s'appelle la commandante de la Force de Défense Première Division que Kafka admire ?",
+    "options": {"A": "Kikoru Shinomiya", "B": "Mina Ashiro", "C": "Leno Ichikawa", "D": "Iharu Furuhashi"},
+    "answer": "B"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel pourcentage de taux d'utilisation de neutralisation est requis pour rejoindre la Force de Défense ?",
+    "options": {"A": "50%", "B": "70%", "C": "80%", "D": "90%"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Qui est la fille du chef de la Force de Défense et l'une des recrues les plus talentueuses ?",
+    "options": {"A": "Mina Ashiro", "B": "Iharu Furuhashi", "C": "Kikoru Shinomiya", "D": "Aoi Kaguragi"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel était le métier de Kafka avant de tenter de rejoindre la Force de Défense ?",
+    "options": {"A": "Médecin urgentiste", "B": "Nettoyeur de cadavres de Kaiju", "C": "Ingénieur en armement", "D": "Chauffeur de transport militaire"},
+    "answer": "B"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel Kaiju très intelligent apparaît comme l'antagoniste principal de la série et parle aux humains ?",
+    "options": {"A": "Kaiju No. 6", "B": "Kaiju No. 10", "C": "Kaiju No. 9", "D": "Kaiju No. 7"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel Kaiju très intelligent apparaît comme l'antagoniste principal de la série et parle aux humains ?",
+    "options": {"A": "Kaiju No. 6", "B": "Kaiju No. 10", "C": "Kaiju No. 9", "D": "Kaiju No. 7"},
+    "answer": "C"
+  },
+  {
+    "anime": "Kaiju No. 8",
+    "question": "Quel est l'ami et coéquipier de Kafka dans la Force de Défense qui le soutient malgré sa nature de Kaiju ?",
+    "options": {"A": "Soshiro Hoshina", "B": "Leno Ichikawa", "C": "Iharu Furuhashi", "D": "Reno Ichikawa"},
+    "answer": "B"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Comment s'appelle le protagoniste de Demon Slayer ?",
+    "options": {"A": "Zenitsu Agatsuma", "B": "Inosuke Hashibira", "C": "Tanjiro Kamado", "D": "Giyu Tomioka"},
+    "answer": "C"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quelle est la sœur de Tanjiro transformée en démon ?",
+    "options": {"A": "Kanao Tsuyuri", "B": "Nezuko Kamado", "C": "Aoi Kanzaki", "D": "Shinobu Kocho"},
+    "answer": "B"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel est le nom du souffle de Tanjiro qu'il finit par maîtriser pleinement ?",
+    "options": {"A": "Souffle de l'Eau", "B": "Souffle du Feu", "C": "Danse du Dieu du Feu", "D": "Souffle du Soleil"},
+    "answer": "D"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Qui est le grand antagoniste de la série, le roi des démons ?",
+    "options": {"A": "Akaza", "B": "Doma", "C": "Muzan Kibutsuji", "D": "Kokushibo"},
+    "answer": "C"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel est le nom de l'organisation des chasseurs de démons ?",
+    "options": {"A": "La Guilde des Ombres", "B": "Le Corps des Pourfendeurs de Démons", "C": "L'Ordre des Piliers", "D": "La Garde Impériale"},
+    "answer": "B"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Combien de Piliers composent le sommet du Corps des Pourfendeurs ?",
+    "options": {"A": "7", "B": "8", "C": "9", "D": "12"},
+    "answer": "C"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel est le souffle unique de Zenitsu Agatsuma ?",
+    "options": {"A": "Souffle de la Foudre", "B": "Souffle du Tonnerre", "C": "Souffle du Vent", "D": "Souffle de l'Éclair"},
+    "answer": "A"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel Pilier est connu pour sa personnalité froide et son Souffle de l'Eau ?",
+    "options": {"A": "Rengoku Kyojuro", "B": "Giyu Tomioka", "C": "Sanemi Shinazugawa", "D": "Muichiro Tokito"},
+    "answer": "B"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel est le nom de l'arc où Tanjiro combat Daki et Gyutaro ?",
+    "options": {"A": "Arc de la Montagne Natagumo", "B": "Arc du Train Mugen", "C": "Arc du District des Plaisirs", "D": "Arc du Village des Forgerons"},
+    "answer": "C"
+  },
+  {
+    "anime": "Demon Slayer",
+    "question": "Quel Pilier meurt héroïquement lors du combat contre Akaza dans le train Mugen ?",
+    "options": {"A": "Giyu Tomioka", "B": "Gyomei Himejima", "C": "Rengoku Kyojuro", "D": "Tengen Uzui"},
+    "answer": "C"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Comment s'appelle le protagoniste principal d'Attack on Titan ?",
+    "options": {"A": "Mikasa Ackerman", "B": "Armin Arlert", "C": "Eren Yeager", "D": "Levi Ackerman"},
+    "answer": "C"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Quel est le nom du Titan que possède Eren au début de la série ?",
+    "options": {"A": "Titan Cuirassé", "B": "Titan Colossal", "C": "Titan Assaillant", "D": "Titan Dansant"},
+    "answer": "C"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Qui est le Titan Colossal révélé en tant qu'humain dans l'arc de Trost ?",
+    "options": {"A": "Reiner Braun", "B": "Bertholdt Hoover", "C": "Annie Leonhart", "D": "Zeke Yeager"},
+    "answer": "B"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Quel est le nom du régiment d'élite auquel appartient Levi Ackerman ?",
+    "options": {"A": "Régiment des Murs", "B": "Régiment de la Garnison", "C": "Bataillon de Reconnaissance", "D": "Police Militaire"},
+    "answer": "C"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Comment s'appelle le pouvoir permettant à Eren de contrôler les Titans sans intelligence ?",
+    "options": {"A": "Le Pouvoir des Titans", "B": "Le Rugissement du Roi", "C": "La Voix des Titans", "D": "Le Grondement de la Terre"},
+    "answer": "B"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Qui est le père d'Eren qui lui a injecté un sérum et lui a transmis le Titan Assaillant ?",
+    "options": {"A": "Rod Reiss", "B": "Keith Shadis", "C": "Grisha Yeager", "D": "Uri Reiss"},
+    "answer": "C"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Quel est le prénom du demi-frère d'Eren, possesseur du Titan Bête ?",
+    "options": {"A": "Reiner", "B": "Zeke", "C": "Porco", "D": "Colt"},
+    "answer": "B"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Comment s'appelle le plan final d'Eren pour éliminer toutes les menaces extérieures à Paradis ?",
+    "options": {"A": "Le Grand Nettoyage", "B": "Le Grondement de la Terre", "C": "La Marche des Titans", "D": "Le Rugissement Final"},
+    "answer": "B"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Quelle nation est en guerre contre l'île Paradis tout au long de la série ?",
+    "options": {"A": "Hizuru", "B": "Marley", "C": "Mid-East Alliance", "D": "Eldia"},
+    "answer": "B"
+  },
+  {
+    "anime": "Attack on Titan",
+    "question": "Qui tue finalement Eren Yeager dans le dernier arc de la série ?",
+    "options": {"A": "Levi Ackerman", "B": "Armin Arlert", "C": "Mikasa Ackerman", "D": "Reiner Braun"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Comment s'appelle le protagoniste de Jujutsu Kaisen ?",
+    "options": {"A": "Megumi Fushiguro", "B": "Nobara Kugisaki", "C": "Yuji Itadori", "D": "Aoi Todo"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quel est le nom du fléau spécial que Yuji abrite dans son corps ?",
+    "options": {"A": "Mahito", "B": "Ryomen Sukuna", "C": "Hanami", "D": "Choso"},
+    "answer": "B"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quelle est la technique innée de Megumi Fushiguro ?",
+    "options": {"A": "Flammes divines", "B": "Style des Dix Ombres", "C": "Oeil de l'Ombre", "D": "Manipulation du temps"},
+    "answer": "B"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Comment s'appelle l'enseignant de Yuji, le plus fort sorcier du monde ?",
+    "options": {"A": "Kento Nanami", "B": "Masamichi Yaga", "C": "Suguru Geto", "D": "Satoru Gojo"},
+    "answer": "D"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quelle est la technique spéciale de Satoru Gojo liée à l'infini ?",
+    "options": {"A": "Domaine Extensif", "B": "Technique Violette", "C": "Illimité", "D": "Oeil de Serpent"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Combien de doigts de Sukuna Yuji doit-il consommer pour libérer le roi des fléaux ?",
+    "options": {"A": "15", "B": "18", "C": "20", "D": "24"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quel est le nom du fléau spécial capable de remodeler les âmes humaines ?",
+    "options": {"A": "Hanami", "B": "Jogo", "C": "Mahito", "D": "Dagon"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quel est le nom de l'école de sorcellerie où Yuji est envoyé pour sa formation ?",
+    "options": {"A": "Académie Kyoto", "B": "Institut de Sorcellerie de Tokyo", "C": "Lycée Métropolitain de Jujutsu", "D": "École des Arts Occultes"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quelle est la technique de Nobara Kugisaki qui utilise des clous et de la paille ?",
+    "options": {"A": "Style de la Sorcière", "B": "Sorcellerie des Clous", "C": "Technique de la Poupée de Chaume", "D": "Frappe des Clous"},
+    "answer": "C"
+  },
+  {
+    "anime": "Jujutsu Kaisen",
+    "question": "Quel évènement majeur déclenche l'arc de Shibuya dans Jujutsu Kaisen ?",
+    "options": {"A": "L'invasion de l'école", "B": "L'emprisonnement de Gojo Satoru dans la Prison du Sceau", "C": "La mort de Nanami", "D": "La résurrection de Sukuna"},
+    "answer": "B"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Comment s'appelle le protagoniste de Hunter x Hunter ?",
+    "options": {"A": "Killua Zoldyck", "B": "Kurapika", "C": "Leorio Paradinight", "D": "Gon Freecss"},
+    "answer": "D"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel est le nom du père de Gon, célèbre chasseur légendaire ?",
+    "options": {"A": "Netero", "B": "Ging Freecss", "C": "Morel", "D": "Knov"},
+    "answer": "B"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel est le système d'énergie utilisé par les chasseurs dans HxH ?",
+    "options": {"A": "Chakra", "B": "Reiatsu", "C": "Nen", "D": "Cursed Energy"},
+    "answer": "C"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel type de Nen Killua Zoldyck maîtrise-t-il ?",
+    "options": {"A": "Émission", "B": "Métamorphose", "C": "Renforcement", "D": "Transmutation"},
+    "answer": "D"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Qui est le chef des Brigades Fantômes, les voleurs les plus dangereux du monde ?",
+    "options": {"A": "Feitan", "B": "Chrollo Lucilfer", "C": "Machi", "D": "Nobunaga"},
+    "answer": "B"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel est le nom du Roi Chimère Ant considéré comme le plus puissant être vivant ?",
+    "options": {"A": "Neferpitou", "B": "Shaiapouf", "C": "Meruem", "D": "Menthuthuyoupi"},
+    "answer": "C"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel est le clan auquel appartient Kurapika, presque exterminé par les Brigades Fantômes ?",
+    "options": {"A": "Clan Zoldyck", "B": "Clan Kurta", "C": "Clan Nostrade", "D": "Clan Ryodan"},
+    "answer": "B"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quelle technique Gon utilise-t-il en sacrifiant toute sa vie et son futur potentiel ?",
+    "options": {"A": "Rock-Paper-Scissors géant", "B": "Jajanken Ultime", "C": "Adult Gon Transformation", "D": "Gon's Last Resort"},
+    "answer": "C"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Quel est le nom de l'examen ultra-dangereux que Gon et ses amis passent pour devenir Chasseurs ?",
+    "options": {"A": "Examen des Ombres", "B": "Épreuve des Chasseurs", "C": "Hunter Exam", "D": "Test de Survie Extrême"},
+    "answer": "C"
+  },
+  {
+    "anime": "Hunter x Hunter",
+    "question": "Qui est le président de l'Association des Chasseurs pendant l'arc des Chimère Ants ?",
+    "options": {"A": "Cheadle Yorkshire", "B": "Pariston Hill", "C": "Isaac Netero", "D": "Ging Freecss"},
+    "answer": "C"
+  }
+]

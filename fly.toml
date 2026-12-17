@@ -1,0 +1,33 @@
+app = "ghost-whatsapp"
+primary_region = "iad"
+
+[build]
+  dockerfile = "lib/Dockerfile"
+
+[env]
+  PORT = "5000"
+  BOT_NAME = "Ghost"
+  COMMAND_MODE = "public"
+  TIMEZONE = "Africa/Niamey"
+  SESSION_ID = ""
+  OWNER_NUMBER = ""
+  PAIRING_NUMBER = ""
+  BOT_OWNER = "G-SOCIETY"
+  GHOST_API_URL = ""
+  GHOST_API_KEY = ""
+  GHOST_MEMORY_DAYS = "30"
+  MONGO_URL = ""
+  POSTGRES_URL = ""
+  MYSQL_URL = ""
+  DB_URL = ""
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
