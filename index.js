@@ -18,6 +18,7 @@ import config from './config.js';
 import store from './lib/lightweight_store.js';
 import SaveCreds from './lib/session.js';
 import { server, PORT } from './lib/server.js';
+import { sendWelcome } from './lib/welcome.js';
 import { printLog } from './lib/print.js';
 import { writeErrorLog } from './lib/logger.js';
 import { handleMessages, handleGroupParticipantUpdate, handleStatus, handleCall } from './lib/messageHandler.js';
@@ -180,7 +181,7 @@ async function initializeSession() {
 server.listen(PORT, () => {
     printLog('success', `Server listening on port ${PORT}`);
 });
-async function startGhost() {
+async function startGhostInner() {
     try {
         const { version } = await fetchLatestBaileysVersion();
         ensureSessionDirectory();
@@ -378,8 +379,7 @@ async function startGhost() {
                             wipeMainSession();
                         }
                         catch (_e) { /* ignore */ }
-                        await delay(3000);
-                        startGhost();
+                        setTimeout(() => startGhost(), 4000);
                     }
                     else {
                         printLog('error', 'All 3 pairing attempts failed. Please restart manually.');
@@ -429,17 +429,7 @@ async function startGhost() {
                     printLog('info', '👻 STEALTH MODE ACTIVE');
                 }
                 printLog('success', `Connected to => ${ JSON.stringify(QasimDev.user, null, 2)}`);
-                try {
-                    const botNumber = `${QasimDev.user.id.split(':')[0]}@s.whatsapp.net`;
-                    const tributeImage = path.join(__dirname, 'assets', 'ght.png');
-                    await QasimDev.sendMessage(botNumber, {
-                        image: fs.readFileSync(tributeImage),
-                        caption: 'PAIX À TON ÂME FRANGIN'
-                    });
-                }
-                catch (error) {
-                    printLog('error', `Failed to send connection message: ${error.message}`);
-                }
+                await sendWelcome(QasimDev);
                 await delay(1999);
                 try {
                     owner = JSON.parse(fs.readFileSync('./data/owner.json', 'utf-8'));
@@ -491,13 +481,24 @@ async function startGhost() {
             rl = null;
         }
         await delay(5000);
-        startGhost();
+        return null;
     }
 }
 function wipeMainSession() {
     const dir = path.join(process.cwd(), 'session');
     if (!fs.existsSync(dir)) return;
     for (const f of fs.readdirSync(dir)) if (!['tenants', 'clones'].includes(f)) rmSync(path.join(dir, f), { recursive: true, force: true });
+}
+let ghostBusy = false;
+let currentGhost = null;
+async function startGhost() {
+    if (ghostBusy) return currentGhost;
+    ghostBusy = true;
+    try {
+        try { currentGhost?.end?.(undefined); } catch { /* déjà fermé */ }
+        currentGhost = await startGhostInner();
+    } finally { ghostBusy = false; }
+    return currentGhost || startGhost();
 }
 let ghostRestarting = false;
 async function restartGhost(sock, ms) {

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost, l'assistant WhatsApp</title>
+<meta name="description" content="Ghost est un assistant WhatsApp qui comprend le français, lance des centaines de commandes et suit vos discussions. Relie ton numéro en une minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f7; --panel:#ffffff; --ink:#0c1a2b; --mut:#52617a; --line:#d7dde6;
+  --acc:#0b6b5a; --acc-ink:#ffffff; --acc-soft:#dff1ec; --bubble:#e9edf3; --mine:#0b6b5a; --err:#b42318;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b121c; --panel:#121b28; --ink:#e8edf4; --mut:#93a2b8; --line:#243246;
+  --acc:#35b79a; --acc-ink:#04201a; --acc-soft:#10302a; --bubble:#1b2738; --mine:#1f7a67; --err:#ff8f85}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;margin-left:22px}
+nav a:hover{color:var(--ink)}
+
+/* Héros */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:36px 0 72px}
+h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;font-weight:800;max-width:14ch}
+.lead{font-size:18px;color:var(--mut);max-width:46ch;margin:0 0 32px}
+.reveal{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards}
+.reveal.d1{animation-delay:.08s}.reveal.d2{animation-delay:.18s}.reveal.d3{animation-delay:.3s}.reveal.d4{animation-delay:.42s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Formulaire */
+.link{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:480px;transition:border-color .25s}
+.link:focus-within{border-color:var(--acc)}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.row{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:14px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:500 16px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em}
+input::placeholder{color:var(--mut);opacity:.7}
+input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+button{font:700 15px "Manrope",system-ui,sans-serif;padding:14px 20px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),filter .2s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.55;cursor:progress}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.hint{font-size:13px;color:var(--mut);margin:10px 0 0}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:12px 0 0;min-height:1.4em}
+
+/* États */
+#state{margin-top:4px}
+.bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:18px 0 12px}
+.bar i{display:block;height:100%;width:38%;background:var(--acc);border-radius:2px;animation:slide 1.3s var(--ease) infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
+.status{font-weight:600}
+.code{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.code span{font:600 30px/1 "IBM Plex Mono",ui-monospace,monospace;width:42px;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);opacity:0;transform:translateY(8px);animation:rise .45s var(--ease) forwards}
+.code span.sep{width:14px;border:0;background:none;padding:12px 0;color:var(--mut)}
+.steps{margin:16px 0 0;padding-left:20px;color:var(--mut);font-size:14px}.steps li{margin:4px 0}
+.ok{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.ok svg{width:34px;height:34px;flex:none}
+.ok circle{fill:var(--acc-soft);stroke:none}
+.ok path{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .55s .15s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok b{font-size:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions a{display:inline-block;padding:13px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:700;font-size:15px}
+.actions a:hover{border-color:var(--acc)}
+
+/* Conversation de démonstration */
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,107,90,.45)}70%{box-shadow:0 0 0 9px rgba(11,107,90,0)}100%{box-shadow:0 0 0 0 rgba(11,107,90,0)}}
+.chat-body{padding:18px;display:flex;flex-direction:column;gap:10px;height:372px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:84%;padding:10px 14px;border-radius:12px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.msg.in{opacity:1;transform:none}
+.me{align-self:flex-end;background:var(--mine);color:#fff;border-bottom-right-radius:3px}
+.bot{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:3px}
+.typing{align-self:flex-start;display:none;gap:4px;padding:13px 14px;background:var(--bubble);border-radius:12px;border-bottom-left-radius:3px}
+.typing.on{display:flex}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+/* Sections */
+section.block{border-top:1px solid var(--line);padding:64px 0}
+h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.12;margin:0 0 14px;font-weight:800;max-width:20ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}
+.cols h3{font-size:17px;margin:0 0 8px;font-weight:700}
+.cols p{margin:0;color:var(--mut);font-size:15px}
+ol.how{list-style:none;counter-reset:s;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+ol.how li{counter-increment:s;color:var(--mut);font-size:15px}
+ol.how li::before{content:counter(s);display:block;font:600 14px "IBM Plex Mono",monospace;color:var(--acc);margin-bottom:10px}
+ol.how b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.faq{max-width:720px;margin-top:28px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 20px/1 "IBM Plex Mono",monospace;color:var(--mut);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--mut);font-size:15px;max-width:62ch}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:12px}
+  .cols,ol.how{grid-template-columns:1fr;gap:26px}
+  .chat-body{height:330px}
+  nav a:not(:last-child){display:none}
+}
+@media (max-width:420px){.row{flex-direction:column}button{width:100%}.code span{width:34px;font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.msg{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/join">Ghost</a>
+    <nav><a href="#fonctions">Fonctions</a><a href="#etapes">Comment ça marche</a><a href="#faq">Questions</a><a href="https://whatsapp.com/channel/0029VbEPYDZ8F2pNkuZCaC00" rel="noopener">Chaîne WhatsApp</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1 class="reveal">Un assistant qui vit dans ton WhatsApp.</h1>
+        <p class="lead reveal d1">Ghost comprend le français, lance plus de 270 commandes et suit tes discussions sans jamais te couper la parole. Relie ton numéro, il est prêt en une minute.</p>
+
+        <div class="link reveal d2" id="box">
+          <div id="formArea">
+            <label for="n">Ton numéro WhatsApp</label>
+            <div class="row">
+              <input id="n" type="tel" inputmode="numeric" autocomplete="tel" placeholder="237690000000" aria-describedby="hint">
+              <button id="go" type="button">Obtenir mon code</button>
+            </div>
+            <p class="hint" id="hint">Avec l'indicatif du pays, sans le signe + ni espaces.</p>
+          </div>
+          <div id="state" aria-live="polite"></div>
+          <p class="err" id="e" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="chat reveal d3" aria-label="Exemple de conversation avec Ghost">
+        <div class="chat-top"><span class="dot"></span>Ghost</div>
+        <div class="chat-body" id="chat">
+          <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="block" id="fonctions">
+      <h2>Il comprend ce que tu veux, pas seulement ce que tu tapes.</h2>
+      <div class="cols">
+        <div><h3>Un langage naturel</h3><p>Écris « lance un quiz » ou « enlève le fond de cette image ». Ghost choisit la bonne commande parmi plus de 270 outils : jeux, téléchargements, stickers, gestion de groupe.</p></div>
+        <div><h3>Il sait quand se taire</h3><p>Dans un groupe, il lit tout mais ne répond que lorsqu'on l'appelle. Pendant une partie, il laisse les joueurs tranquilles.</p></div>
+        <div><h3>Tu gardes la main</h3><p>Un simple « G off » le met en silence, « G on » le réveille. Il continue d'écouter pour garder le contexte.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="etapes">
+      <h2>Trois étapes, une minute.</h2>
+      <ol class="how">
+        <li><b>Saisis ton numéro</b>Avec l'indicatif du pays. Ghost prépare une session qui t'est propre.</li>
+        <li><b>Tape le code</b>Dans WhatsApp, Appareils connectés, Connecter un appareil, puis Associer avec le numéro de téléphone.</li>
+        <li><b>Écris-lui</b>Dans n'importe quelle discussion, envoie <code>!me</code> suivi de ta question, ou <code>!menu</code> pour voir les commandes.</li>
+      </ol>
+    </section>
+
+    <section class="block" id="faq">
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details><summary>Que peut faire Ghost sur mon compte ?</summary><p>Il est ajouté comme un appareil lié : il peut lire et envoyer des messages en ton nom. Par défaut il ne répond qu'à toi. Tu l'actives dans une discussion avec !G on.</p></details>
+        <details><summary>Mes données sont-elles partagées avec les autres utilisateurs ?</summary><p>Non. Chaque numéro a sa propre session, sa propre mémoire et ses propres réglages.</p></details>
+        <details><summary>Comment me déconnecter ?</summary><p>Depuis cette page avec le bouton de déconnexion, ou dans WhatsApp, rubrique Appareils connectés, en supprimant l'appareil.</p></details>
+        <details><summary>Je ne reçois pas de code, que faire ?</summary><p>Vérifie que le numéro est complet avec l'indicatif, puis réessaie dans quelques minutes. Si le service est saturé, un message te l'indique.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ghost. Conçu par G-SOCIETY.</span>
+    <a href="https://whatsapp.com/channel/0029VbEPYDZ8F2pNkuZCaC00" rel="noopener">Suivre la chaîne WhatsApp</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var CHANNEL='https://whatsapp.com/channel/0029VbEPYDZ8F2pNkuZCaC00';
+  var poll=null;
+
+  /* Conversation de démonstration */
+  var script=[
+    ['me','!menu'],
+    ['bot','Voici les catégories : jeux, téléchargement, groupe, stickers, outils. Dis-moi ce que tu veux faire.'],
+    ['me','Ghost, lance un quiz culture générale'],
+    ['bot','Quiz lancé. Dix questions, la première bonne réponse marque le point.'],
+    ['me','Ghost, enlève le fond de cette image'],
+    ['bot','Terminé, voici ton image détourée.']
+  ];
+  var chat=$('chat'),typing=$('typing'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function add(kind,text){var d=document.createElement('div');d.className='msg '+kind;d.textContent=text;chat.insertBefore(d,typing);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in')})});
+    while(chat.querySelectorAll('.msg').length>5){chat.removeChild(chat.querySelector('.msg'))}}
+  function play(i){
+    if(i>=script.length){setTimeout(function(){chat.querySelectorAll('.msg').forEach(function(m){m.remove()});play(0)},3200);return}
+    var s=script[i];
+    if(s[0]==='bot'){typing.classList.add('on');setTimeout(function(){typing.classList.remove('on');add('bot',s[1]);play(i+1)},1100)}
+    else{setTimeout(function(){add('me',s[1]);play(i+1)},900)}
+  }
+  if(reduce){script.forEach(function(s){add(s[0],s[1])})}else{setTimeout(function(){play(0)},900)}
+
+  /* Liaison */
+  var store={get:function(){try{return JSON.parse(localStorage.getItem('ghost')||'null')}catch(e){return null}},set:function(v){try{localStorage.setItem('ghost',JSON.stringify(v))}catch(e){}},clear:function(){try{localStorage.removeItem('ghost')}catch(e){}}};
+  function api(path,body){
+    var opt=body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{};
+    return fetch(path,opt).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).catch(function(){return{ok:false,d:{error:'Connexion au service impossible. Réessaie dans un instant.'}}});
+  }
+  function setErr(t){$('e').textContent=t||''}
+  function resetForm(){clearInterval(poll);$('state').innerHTML='';$('formArea').style.display='block';$('go').disabled=false}
+  function busy(text){$('state').innerHTML='<div class="bar"><i></i></div><p class="status">'+text+'</p>'}
+  function showCode(code){
+    var html='';var i=0;
+    code.split('').forEach(function(c){if(c==='-'){html+='<span class="sep">-</span>'}else{html+='<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>';i++}});
+    $('state').innerHTML='<p class="status">Ton code de liaison</p><div class="code" aria-label="Code '+code+'">'+html+'</div>'
+      +'<div class="actions"><button type="button" class="ghost" id="copy">Copier le code</button></div>'
+      +'<ol class="steps"><li>Ouvre WhatsApp sur ton téléphone.</li><li>Appareils connectés, puis Connecter un appareil.</li><li>Choisis Associer avec le numéro de téléphone et saisis le code.</li></ol>';
+    $('copy').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){b.textContent='Code copié'}).catch(function(){b.textContent='Copie impossible'})};
+  }
+  function showConnected(){
+    $('formArea').style.display='none';
+    $('state').innerHTML='<div class="ok"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><path d="M9.5 17.5l5 5 10-11"/></svg><b>Ghost est connecté.</b></div>'
+      +'<p class="hint">Dans n\'importe quelle discussion, écris !menu pour voir les commandes, ou !me suivi de ta question.</p>'
+      +'<div class="actions"><a href="'+CHANNEL+'" rel="noopener">Rejoindre la chaîne WhatsApp</a><button type="button" class="ghost" id="u">Me déconnecter</button></div>';
+    $('u').onclick=unlink;
+  }
+  function watch(id){
+    clearInterval(poll);var t0=Date.now();
+    function tick(){
+      api('/api/status?id='+encodeURIComponent(id)).then(function(r){
+        var d=r.d||{};
+        if(d.status==='starting'||d.status==='reconnecting'){$('formArea').style.display='none';busy('Préparation de ta session, cela peut prendre jusqu\'à une minute.')}
+        else if(d.status==='waiting_code'){$('formArea').style.display='none';if($('state').getAttribute('data-code')!==d.code){$('state').setAttribute('data-code',d.code);showCode(d.code)}}
+        else if(d.status==='connected'){clearInterval(poll);showConnected()}
+        else if(d.status==='error'){clearInterval(poll);store.clear();resetForm();setErr(d.error||'Une erreur est survenue.')}
+        else if(d.status==='none'){clearInterval(poll);store.clear();resetForm()}
+        if(Date.now()-t0>600000){clearInterval(poll);resetForm();setErr('Délai dépassé. Recommence.')}
+      });
+    }
+    tick();poll=setInterval(tick,3000);
+  }
+  function unlink(){var s=store.get();if(!s)return;$('u').disabled=true;api('/api/unlink',s).then(function(r){if(r.ok){store.clear();$('state').removeAttribute('data-code');resetForm()}else{$('u').disabled=false;setErr(r.d.error)}})}
+  function start(){
+    setErr('');var digits=$('n').value.replace(/\D/g,'');
+    if(digits.length<8||digits.length>15){setErr('Numéro invalide : écris-le avec l\'indicatif, sans + ni espaces.');$('n').focus();return}
+    $('go').disabled=true;busy('Envoi de la demande.');$('formArea').style.display='none';
+    api('/api/link',{number:digits}).then(function(r){
+      if(!r.ok){resetForm();setErr(r.d.error||'Erreur.');return}
+      store.set({id:r.d.id,key:r.d.key});watch(r.d.id);
+    });
+  }
+  $('go').onclick=start;
+  $('n').addEventListener('keydown',function(e){if(e.key==='Enter')start()});
+  var saved=store.get();if(saved){watch(saved.id)}
+})();
+</script>
+</body>
+</html>
