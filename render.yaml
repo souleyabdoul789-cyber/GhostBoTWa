@@ -9,7 +9,7 @@ services:
       - key: PUBLIC_MODE
         value: "true"
       - key: MAX_TENANTS
-        value: "4"
+        value: "200"
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_API_KEY_2

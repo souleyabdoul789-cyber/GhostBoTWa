@@ -129,7 +129,7 @@ function hasValidSession() {
             if (creds.registered === false) {
                 printLog('warning', 'Session not registered. Clearing for fresh pairing...');
                 try {
-                    rmSync(path.join(__dirname, 'session'), { recursive: true, force: true });
+                    wipeMainSession();
                 }
                 catch (_e) { /* ignore */ }
                 return false;
@@ -375,7 +375,7 @@ async function startGhost() {
                 catch (error) {
                     if (attempt < 3) {
                         try {
-                            rmSync('./session', { recursive: true, force: true });
+                            wipeMainSession();
                         }
                         catch (_e) { /* ignore */ }
                         await delay(3000);
@@ -458,17 +458,15 @@ async function startGhost() {
                 const shouldReconnect = statusCode !== DisconnectReason.loggedOut && statusCode !== 401;
                 if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
                     try {
-                        rmSync('./session', { recursive: true, force: true });
+                        wipeMainSession();
                     }
                     catch (_e) { /* ignore */ }
-                    await delay(3000);
-                    startGhost();
+                    await restartGhost(QasimDev, 3000);
                     return;
                 }
                 if (shouldReconnect) {
                     printLog('connection', 'Reconnecting in 5 seconds...');
-                    await delay(5000);
-                    startGhost();
+                    await restartGhost(QasimDev, 5000);
                 }
             }
         });
@@ -495,6 +493,20 @@ async function startGhost() {
         await delay(5000);
         startGhost();
     }
+}
+function wipeMainSession() {
+    const dir = path.join(process.cwd(), 'session');
+    if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir)) if (!['tenants', 'clones'].includes(f)) rmSync(path.join(dir, f), { recursive: true, force: true });
+}
+let ghostRestarting = false;
+async function restartGhost(sock, ms) {
+    if (ghostRestarting) return;
+    ghostRestarting = true;
+    try { sock?.end?.(undefined); } catch { /* déjà fermé */ }
+    await delay(ms);
+    ghostRestarting = false;
+    startGhost();
 }
 async function main() {
     await compileAll();

@@ -1,6 +1,6 @@
 {
   "name": "ghost-whatsapp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Passerelle WhatsApp de Ghost, agent conversationnel de G-SOCIETY",
   "type": "module",
   "main": "index.js",
