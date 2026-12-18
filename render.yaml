@@ -16,6 +16,10 @@ services:
         sync: false
       - key: GROQ_API_KEY_3
         sync: false
+      - key: GROQ_API_KEY_4
+        sync: false
+      - key: GROQ_API_KEY_5
+        sync: false
       - key: WEB_TOKEN
         sync: false
       - key: SESSION_ID
