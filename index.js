@@ -437,6 +437,7 @@ async function startGhostInner() {
                 catch (_e) { }
                 printLog('info', `[ ${config.botName || 'Ghost'} ]`);
                 printLog('info', `WA NUMBER  : ${owner[0] || config.ownerNumber || ''}`);
+                ghostFailures = 0;
                 printLog('success', `Bot Connected Successfully!`);
                 printLog('info', `Plugins   : ${commandHandler.commands.size}`);
                 printLog('info', `Prefixes   : ${config.prefixes.join(', ')}`);
@@ -444,6 +445,7 @@ async function startGhostInner() {
                 console.log();
             }
             if (connection === 'close') {
+                if (QasimDev.__stale) return;   // socket volontairement remplacée : ne pas relancer
                 const statusCode = lastDisconnect?.error?.output?.statusCode;
                 const shouldReconnect = statusCode !== DisconnectReason.loggedOut && statusCode !== 401;
                 if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
@@ -455,8 +457,9 @@ async function startGhostInner() {
                     return;
                 }
                 if (shouldReconnect) {
-                    printLog('connection', 'Reconnecting in 5 seconds...');
-                    await restartGhost(QasimDev, 5000);
+                    const wait = Math.min(60000, 5000 * 2 ** Math.min(ghostFailures++, 4));
+                    printLog('connection', `Reconnecting in ${Math.round(wait / 1000)} seconds...`);
+                    await restartGhost(QasimDev, wait);
                 }
             }
         });
@@ -489,13 +492,14 @@ function wipeMainSession() {
     if (!fs.existsSync(dir)) return;
     for (const f of fs.readdirSync(dir)) if (!['tenants', 'clones'].includes(f)) rmSync(path.join(dir, f), { recursive: true, force: true });
 }
+let ghostFailures = 0;
 let ghostBusy = false;
 let currentGhost = null;
 async function startGhost() {
     if (ghostBusy) return currentGhost;
     ghostBusy = true;
     try {
-        try { currentGhost?.end?.(undefined); } catch { /* déjà fermé */ }
+        if (currentGhost) { currentGhost.__stale = true; try { currentGhost.end?.(undefined); } catch { /* déjà fermé */ } }
         currentGhost = await startGhostInner();
     } finally { ghostBusy = false; }
     return currentGhost || startGhost();
@@ -504,6 +508,7 @@ let ghostRestarting = false;
 async function restartGhost(sock, ms) {
     if (ghostRestarting) return;
     ghostRestarting = true;
+    if (sock) sock.__stale = true;
     try { sock?.end?.(undefined); } catch { /* déjà fermé */ }
     await delay(ms);
     ghostRestarting = false;
