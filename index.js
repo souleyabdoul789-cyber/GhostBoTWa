@@ -438,6 +438,7 @@ async function startGhostInner() {
                 printLog('info', `[ ${config.botName || 'Ghost'} ]`);
                 printLog('info', `WA NUMBER  : ${owner[0] || config.ownerNumber || ''}`);
                 ghostFailures = 0;
+                global.ghostMainSock = QasimDev;
                 printLog('success', `Bot Connected Successfully!`);
                 printLog('info', `Plugins   : ${commandHandler.commands.size}`);
                 printLog('info', `Prefixes   : ${config.prefixes.join(', ')}`);
