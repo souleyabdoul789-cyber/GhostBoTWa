@@ -8,6 +8,8 @@ services:
     envVars:
       - key: PUBLIC_MODE
         value: "true"
+      - key: MAIN_BOT
+        value: "false"
       - key: MAX_TENANTS
         value: "200"
       - key: GROQ_API_KEY

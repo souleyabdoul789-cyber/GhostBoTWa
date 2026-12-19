@@ -1,3 +1,4 @@
+import './lib/quiet-logs.js';
 import 'dotenv/config';
 
 import fs, { existsSync, mkdirSync, rmSync } from 'fs';
@@ -375,11 +376,8 @@ async function startGhostInner() {
                 }
                 catch (error) {
                     if (attempt < 3) {
-                        try {
-                            wipeMainSession();
-                        }
-                        catch (_e) { /* ignore */ }
-                        setTimeout(() => startGhost(), 4000);
+                        await delay(5000);
+                        return doPairing(num, attempt + 1);
                     }
                     else {
                         printLog('error', 'All 3 pairing attempts failed. Please restart manually.');
@@ -524,6 +522,10 @@ async function main() {
     await fs.promises.writeFile(agentManualPath, buildAgentManual(commandHandler.commands), 'utf8');
     printLog('info', `Catalogue Ghost chargé : ${agentPlugins.length} commandes consultables par le cerveau.`);
     printLog('info', 'Démarrage de Ghost — G-SOCIETY...');
+    if (process.env.PUBLIC_MODE === 'true' && process.env.MAIN_BOT !== 'true') {
+        printLog('info', 'Mode public : bot principal désactivé. Relie ton numéro depuis /join.');
+        return;
+    }
     await initializeSession();
     await delay(3000);
     startGhost().catch((error) => {
