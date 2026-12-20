@@ -8,6 +8,8 @@ services:
     envVars:
       - key: PUBLIC_MODE
         value: "true"
+      - key: GHOST_GROQ_PLAN
+        value: free
       - key: MAIN_BOT
         value: "false"
       - key: MAX_TENANTS
