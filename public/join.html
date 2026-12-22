@@ -53,6 +53,11 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .hint{font-size:13px;color:var(--mut);margin:10px 0 0}
 .err{color:var(--err);font-size:14px;font-weight:600;margin:12px 0 0;min-height:1.4em}
 
+/* Méthode de liaison */
+.modes{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;font-size:14px;color:var(--mut)}
+.modes label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;cursor:pointer}
+.modes input{flex:none;width:auto;accent-color:var(--acc)}
+.qr{display:block;width:260px;height:260px;max-width:100%;margin:14px 0;border-radius:8px;background:#fff;padding:8px}
 /* États */
 #state{margin-top:4px}
 .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:18px 0 12px}
@@ -152,6 +157,10 @@ footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a0
             <div class="row">
               <input id="n" type="tel" inputmode="numeric" autocomplete="tel" placeholder="237690000000" aria-describedby="hint">
               <button id="go" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Obtenir mon code</button>
+            </div>
+            <div class="modes" role="radiogroup" aria-label="Méthode de liaison">
+              <label><input type="radio" name="m" value="code" checked> Code, saisi sur ce téléphone</label>
+              <label><input type="radio" name="m" value="qr"> QR code, scanné depuis un autre écran</label>
             </div>
             <p class="hint" id="hint">Avec l'indicatif du pays, sans le signe + ni espaces.</p>
           </div>
@@ -260,6 +269,7 @@ footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a0
         var d=r.d||{};
         if(d.status==='starting'||d.status==='reconnecting'){$('formArea').style.display='none';busy('Préparation de ta session, cela peut prendre jusqu\'à une minute.')}
         else if(d.status==='waiting_code'){$('formArea').style.display='none';if($('state').getAttribute('data-code')!==d.code){$('state').setAttribute('data-code',d.code);showCode(d.code)}}
+        else if(d.status==='waiting_qr'){$('formArea').style.display='none';var k=(d.qr||'').slice(-40);if($('state').getAttribute('data-code')!==k){$('state').setAttribute('data-code',k);$('state').innerHTML='<p class="status">Scanne ce QR code</p><img class="qr" alt="QR code de liaison" src="'+d.qr+'"><ol class="steps"><li>Ouvre cette page sur un autre écran (ordinateur ou autre téléphone).</li><li>Sur le téléphone du compte : WhatsApp, Appareils connectés, Connecter un appareil.</li><li>Scanne le QR code. Il se renouvelle tout seul.</li></ol>'}}
         else if(d.status==='connected'){clearInterval(poll);showConnected()}
         else if(d.status==='error'){clearInterval(poll);store.clear();resetForm();setErr(d.error||'Une erreur est survenue.')}
         else if(d.status==='none'){clearInterval(poll);store.clear();resetForm()}
@@ -273,7 +283,7 @@ footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a0
     setErr('');var digits=$('n').value.replace(/\D/g,'');
     if(digits.length<8||digits.length>15){setErr('Numéro invalide : écris-le avec l\'indicatif, sans + ni espaces.');$('n').focus();return}
     $('go').disabled=true;busy('Envoi de la demande.');$('formArea').style.display='none';
-    api('/api/link',{number:digits}).then(function(r){
+    api('/api/link',{number:digits,mode:(document.querySelector('input[name=m]:checked')||{}).value||'code'}).then(function(r){
       if(!r.ok){resetForm();setErr(r.d.error||'Erreur.');return}
       store.set({id:r.d.id,key:r.d.key});watch(r.d.id);
     });
