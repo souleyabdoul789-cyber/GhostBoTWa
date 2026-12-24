@@ -20,6 +20,9 @@ import store from './lib/lightweight_store.js';
 import SaveCreds from './lib/session.js';
 import { server, PORT } from './lib/server.js';
 import { sendWelcome } from './lib/ghost-welcome.js';
+import { attachSocketGuards } from './lib/socket-guards.js';
+import { flushTenants } from './lib/tenants.js';
+import { flushPersisted } from './lib/ghost-persist.js';
 import { printLog } from './lib/print.js';
 import { writeErrorLog } from './lib/logger.js';
 import { handleMessages, handleGroupParticipantUpdate, handleStatus, handleCall } from './lib/messageHandler.js';
@@ -99,6 +102,15 @@ const question = (text) => {
 process.on('exit', () => {
     if (rl && !rlClosed)
         rl.close();
+});
+// Arrêt demandé par Render (déploiement, redémarrage) : tout est sauvegardé avant de quitter.
+let stopping = false;
+process.on('SIGTERM', async () => {
+    if (stopping) return;
+    stopping = true;
+    console.log('[Ghost] arrêt demandé : sauvegarde des sessions et des données...');
+    try { await Promise.race([Promise.all([flushTenants(), flushPersisted()]), new Promise(r => setTimeout(r, 9000))]); } catch { /* on quitte quand même */ }
+    process.exit(0);
 });
 process.on('SIGINT', () => {
     if (rl && !rlClosed)
@@ -195,7 +207,7 @@ async function startGhostInner() {
         const msgRetryCounterCache = new NodeCache();
         const ghostMode = await store.getSetting('global', 'stealthMode');
         const isGhostActive = ghostMode && ghostMode.enabled;
-        const QasimDev = makeWASocket({
+        const QasimDev = attachSocketGuards(makeWASocket({
             version,
             logger: pino({ level: 'silent' }),
             browser: Browsers.macOS('Chrome'),
@@ -215,7 +227,7 @@ async function startGhostInner() {
             defaultQueryTimeoutMs: 60000,
             connectTimeoutMs: 60000,
             keepAliveIntervalMs: 10000,
-        });
+        }));
         QasimDev.store = store;
         const originalSendPresenceUpdate = QasimDev.sendPresenceUpdate;
         const originalReadMessages = QasimDev.readMessages;
@@ -380,7 +392,10 @@ async function startGhostInner() {
                         return doPairing(num, attempt + 1);
                     }
                     else {
-                        printLog('error', 'All 3 pairing attempts failed. Please restart manually.');
+                        printLog('error', `WhatsApp n'a pas donné de code après 3 essais (${error?.output?.statusCode ?? ''} ${error?.message || 'connexion fermée'}).`);
+                        printLog('info', 'Causes fréquentes : trop de demandes récentes (attends quelques heures sans réessayer), trop d\'appareils déjà liés (WhatsApp > Appareils connectés : supprime les anciens), numéro mal écrit, ou connexion instable.');
+                        printLog('info', 'Pour voir la réponse exacte de WhatsApp : node tools/pair-check.mjs <ton numéro>. Nouvel essai automatique dans 10 minutes.');
+                        setTimeout(() => startGhost(), 10 * 60000);
                     }
                 }
             };

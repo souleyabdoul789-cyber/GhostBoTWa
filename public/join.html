@@ -267,7 +267,8 @@ footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a0
     function tick(){
       api('/api/status?id='+encodeURIComponent(id)).then(function(r){
         var d=r.d||{};
-        if(d.status==='starting'||d.status==='reconnecting'){$('formArea').style.display='none';busy('Préparation de ta session, cela peut prendre jusqu\'à une minute.')}
+        if(d.status==='restoring'){$('formArea').style.display='none';busy('Reconnexion de ta session, quelques instants...')}
+        else if(d.status==='starting'||d.status==='reconnecting'){$('formArea').style.display='none';busy('Préparation de ta session, cela peut prendre jusqu\'à une minute.')}
         else if(d.status==='waiting_code'){$('formArea').style.display='none';if($('state').getAttribute('data-code')!==d.code){$('state').setAttribute('data-code',d.code);showCode(d.code)}}
         else if(d.status==='waiting_qr'){$('formArea').style.display='none';var k=(d.qr||'').slice(-40);if($('state').getAttribute('data-code')!==k){$('state').setAttribute('data-code',k);$('state').innerHTML='<p class="status">Scanne ce QR code</p><img class="qr" alt="QR code de liaison" src="'+d.qr+'"><ol class="steps"><li>Ouvre cette page sur un autre écran (ordinateur ou autre téléphone).</li><li>Sur le téléphone du compte : WhatsApp, Appareils connectés, Connecter un appareil.</li><li>Scanne le QR code. Il se renouvelle tout seul.</li></ol>'}}
         else if(d.status==='connected'){clearInterval(poll);showConnected()}
