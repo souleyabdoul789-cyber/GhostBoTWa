@@ -1,5 +1,6 @@
 import './lib/quiet-logs.js';
 import 'dotenv/config';
+import './lib/env-cluster.js';
 
 import fs, { existsSync, mkdirSync, rmSync } from 'fs';
 import path, { dirname } from 'path';

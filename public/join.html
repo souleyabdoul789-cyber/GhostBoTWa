@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230b6b5a' fill-rule='evenodd' d='M4.8%2021V9.8a7.2%207.3%200%200%201%2014.4%200V21l-2.4-2.2-2.4%202.2-2.4-2.2-2.4%202.2-2.4-2.2zM9%2010.2a1.3%201.6%200%201%200%20.01%200zM15%2010.2a1.3%201.6%200%201%200%20.01%200z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f4f7; --panel:#ffffff; --ink:#0c1a2b; --mut:#52617a; --line:#d7dde6;
@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
@@ -42,10 +42,10 @@ h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;marg
 .link:focus-within{border-color:var(--acc)}
 label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
 .row{display:flex;gap:10px}
-input{flex:1;min-width:0;padding:14px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:500 16px "Instrument Sans",system-ui,sans-serif;letter-spacing:.02em}
+input{flex:1;min-width:0;padding:14px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:500 16px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em}
 input::placeholder{color:var(--mut);opacity:.7}
 input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
-button{font:700 15px "Instrument Sans",system-ui,sans-serif;padding:14px 20px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),filter .2s}
+button{font:700 15px "Manrope",system-ui,sans-serif;padding:14px 20px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),filter .2s}
 button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 button:disabled{opacity:.55;cursor:progress}
@@ -65,7 +65,7 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 @keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 .status{font-weight:600}
 .code{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-.code span{font:600 30px/1 "Instrument Sans",system-ui,sans-serif;width:42px;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);opacity:0;transform:translateY(8px);animation:rise .45s var(--ease) forwards}
+.code span{font:600 30px/1 "IBM Plex Mono",ui-monospace,monospace;width:42px;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);opacity:0;transform:translateY(8px);animation:rise .45s var(--ease) forwards}
 .code span.sep{width:14px;border:0;background:none;padding:12px 0;color:var(--mut)}
 .steps{margin:16px 0 0;padding-left:20px;color:var(--mut);font-size:14px}.steps li{margin:4px 0}
 .ok{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
@@ -101,13 +101,13 @@ h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.12;marg
 .cols p{margin:0;color:var(--mut);font-size:15px}
 ol.how{list-style:none;counter-reset:s;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 ol.how li{counter-increment:s;color:var(--mut);font-size:15px}
-ol.how li::before{content:counter(s);display:block;font:600 14px "Instrument Sans",sans-serif;color:var(--acc);margin-bottom:10px}
+ol.how li::before{content:counter(s);display:block;font:600 14px "IBM Plex Mono",monospace;color:var(--acc);margin-bottom:10px}
 ol.how b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 .faq{max-width:720px;margin-top:28px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:500 20px/1 "Instrument Sans",sans-serif;color:var(--mut);transition:transform .25s var(--ease)}
+summary::after{content:"+";font:500 20px/1 "IBM Plex Mono",monospace;color:var(--mut);transition:transform .25s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:10px 0 0;color:var(--mut);font-size:15px;max-width:62ch}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -128,25 +128,24 @@ nav a.wa{display:inline-flex;align-items:center;gap:7px}nav a.wa .ic{color:#25a0
 .chat-top .ic{width:22px;height:22px;color:var(--acc)}
 footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a05a}
 
-/* Thème commercial */
-:root{--bg:#fff;--panel:#fff;--ink:#0a2e24;--mut:#4d665e;--line:#d5e3dd;--acc:#0a6b4f;--acc-soft:#e3f5ec;--bubble:#eef4f1;--mine:#0a6b4f}
-@media (prefers-color-scheme:dark){:root{--bg:#071a15;--panel:#0d251e;--ink:#eaf5f0;--mut:#9bb5ac;--line:#20433a;--acc:#3fd09b;--acc-ink:#04251a;--acc-soft:#103529;--bubble:#163229;--mine:#14664c}}
-h1,h2,.brand{font-family:"Bricolage Grotesque",sans-serif}
-h1{font-size:clamp(36px,6vw,68px);max-width:13ch}
-body{overflow-x:hidden}header nav a.wa{margin-left:16px}
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--acc-soft);z-index:-1}
-.link{border:0;border-radius:18px;box-shadow:0 18px 44px -24px rgba(6,60,42,.45)}
-input,button,.actions a{border-radius:12px}
-button,.join{min-height:50px}
-.join{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;background:#25d366;color:#04251a;font-weight:700;text-decoration:none}
-.gate b{display:block;font-size:18px;margin-bottom:4px}.gate p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
-.gate label{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
-.gate input{flex:none;width:20px;height:20px;accent-color:var(--acc)}
-[hidden]{display:none!important}
-.chat{border-radius:22px}
-section.block{padding:80px 0}
-.cols>div{border-top:3px solid var(--acc);padding-top:20px}
+.link{position:relative;overflow:hidden}
+.gate{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;transition:visibility 0s 1s}
+.gate i{position:absolute;top:0;bottom:0;width:50.5%;background:var(--panel);transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.gate i:first-child{left:0}.gate i:nth-child(2){right:0}
+.gate div{position:relative;text-align:center;padding:24px;transition:opacity .3s}
+.gate b{display:block;font-size:19px;margin-bottom:6px}.gate p{margin:0 0 18px;color:var(--mut)}
+.gate a{display:inline-flex;gap:10px;align-items:center;padding:14px 24px;border-radius:6px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;animation:halo 2s infinite}
+.open .gate{visibility:hidden}.open .gate div{opacity:0}
+.open .gate i:first-child{transform:translateX(-101%)}.open .gate i:nth-child(2){transform:translateX(101%)}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(37,180,120,.45)}100%{box-shadow:0 0 0 14px rgba(37,180,120,0)}}
+.fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fx i{position:absolute;bottom:-120px;border-radius:50%;border:1.5px solid var(--acc);opacity:.16;animation:float linear infinite}
+@keyframes float{to{transform:translate(50px,-120vh)}}
+.sv{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:0 0 12px}
+.sv i{width:8px;height:8px;border-radius:50%;background:#d99a2b;animation:halo 1.8s infinite}.sv.on i{background:var(--acc)}
+body.down #go{opacity:.45;pointer-events:none}
+.sr{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.sr.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.gate i,.sr,.gate a{transition:none;animation:none}.sr{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -168,18 +167,14 @@ section.block{padding:80px 0}
   <main>
     <div class="hero">
       <div>
-        <h1 class="reveal">Ton assistant, directement dans WhatsApp.</h1>
+        <h1 class="reveal">Un assistant qui vit dans ton WhatsApp.</h1>
         <p class="lead reveal d1">Ghost comprend le français, lance plus de 270 commandes et suit tes discussions sans jamais te couper la parole. Relie ton numéro, il est prêt en une minute.</p>
 
         <div class="link reveal d2" id="box">
-          <div id="formArea">
-            <div class="gate" id="gate">
-              <b>Rejoins d’abord notre chaîne</b>
-              <p>C’est obligatoire pour activer Ghost. Tu y reçois les nouveautés et les annonces du service.</p>
-              <a class="join" id="join" href="https://whatsapp.com/channel/0029VbEPYDZ8F2pNkuZCaC00" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Rejoindre la chaîne</a>
-              <label><input type="checkbox" id="joined" disabled> J’ai rejoint la chaîne</label>
-            </div>
-            <div id="fields" hidden>
+          <p class="sv" id="sv" role="status"><i></i><span>Vérification du service</span></p>
+          <div class="gate" id="gate"><i></i><i></i><div><b>Rejoignez notre chaîne</b><p>L’accès s’ouvre dès que vous la rejoignez.</p>
+            <a id="join" href="https://whatsapp.com/channel/0029VbEPYDZ8F2pNkuZCaC00" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Rejoindre la chaîne</a></div></div>
+          <div id="formArea" inert>
             <label for="n">Ton numéro WhatsApp</label>
             <div class="row">
               <input id="n" type="tel" inputmode="numeric" autocomplete="tel" placeholder="237690000000" aria-describedby="hint">
@@ -190,7 +185,6 @@ section.block{padding:80px 0}
               <label><input type="radio" name="m" value="qr"> QR code, scanné depuis un autre écran</label>
             </div>
             <p class="hint" id="hint">Avec l'indicatif du pays, sans le signe + ni espaces.</p>
-            </div>
           </div>
           <div id="state" aria-live="polite"></div>
           <p class="err" id="e" role="alert"></p>
@@ -293,8 +287,8 @@ section.block{padding:80px 0}
   function watch(id){
     clearInterval(poll);var t0=Date.now();
     function tick(){
-      api('/api/status?id='+encodeURIComponent(id)).then(function(r){
-        var d=r.d||{};
+      api('/api/status?id='+encodeURIComponent(id)+'&s='+encodeURIComponent((store.get()||{}).s||'')).then(function(r){
+        var d=r.d||{};var k=store.get();if(k&&d.s&&d.s!==k.s){k.s=d.s;store.set(k)}if(!r.ok)d={status:'restoring'};
         if(d.status==='restoring'){$('formArea').style.display='none';busy('Reconnexion de ta session, quelques instants...')}
         else if(d.status==='starting'||d.status==='reconnecting'){$('formArea').style.display='none';busy('Préparation de ta session, cela peut prendre jusqu\'à une minute.')}
         else if(d.status==='waiting_code'){$('formArea').style.display='none';if($('state').getAttribute('data-code')!==d.code){$('state').setAttribute('data-code',d.code);showCode(d.code)}}
@@ -314,18 +308,30 @@ section.block{padding:80px 0}
     $('go').disabled=true;busy('Envoi de la demande.');$('formArea').style.display='none';
     api('/api/link',{number:digits,mode:(document.querySelector('input[name=m]:checked')||{}).value||'code'}).then(function(r){
       if(!r.ok){resetForm();setErr(r.d.error||'Erreur.');return}
-      store.set({id:r.d.id,key:r.d.key});watch(r.d.id);
+      store.set({id:r.d.id,key:r.d.key,s:r.d.s});watch(r.d.id);
     });
   }
-  function unlock(){$('gate').hidden=true;$('fields').hidden=false}
-  var seen=false;try{seen=localStorage.getItem('ghost-channel')==='1'}catch(e){}
-  if(seen)unlock();
-  $('join').addEventListener('click',function(){$('joined').disabled=false});
-  $('joined').addEventListener('change',function(){if(this.checked){try{localStorage.setItem('ghost-channel','1')}catch(e){}unlock();$('n').focus()}});
   $('go').onclick=start;
   $('n').addEventListener('keydown',function(e){if(e.key==='Enter')start()});
   var saved=store.get();if(saved){watch(saved.id)}
 })();
 </script>
-</body>
+<script>
+(function(){
+  var box=document.getElementById('box'),sv=document.getElementById('sv');
+  function open(){box.classList.add('open');document.getElementById('formArea').inert=false}
+  var vu=false;try{vu=!!(localStorage.getItem('ghost-channel')||localStorage.getItem('ghost'))}catch(e){}
+  if(vu)open();
+  document.getElementById('join').addEventListener('click',function(){try{localStorage.setItem('ghost-channel','1')}catch(e){}setTimeout(open,500)});
+  function etat(ok){document.body.classList.toggle('down',!ok);sv.classList.toggle('on',ok);sv.lastChild.textContent=ok?'Service en ligne':'Serveurs indisponibles, nouvelle tentative en cours'}
+  function check(){fetch('/api/health').then(function(r){return r.ok?r.json():fetch('/api/cluster').then(function(x){return x.json()})}).then(function(d){etat(!!d.room)}).catch(function(){etat(false)})}
+  check();setInterval(check,15000);
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='n'&&document.body.classList.contains('down'))e.stopPropagation()},true);
+  var fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');
+  for(var i=0;i<16;i++){var b=document.createElement('i'),s=12+Math.random()*70;b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:-'+Math.random()*25+'s';fx.appendChild(b)}
+  document.body.appendChild(fx);
+  var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting)x.target.classList.add('vu')})},{threshold:.08});
+  document.querySelectorAll('section.block').forEach(function(s){s.classList.add('sr');io.observe(s)});
+})();
+</script></body>
 </html>
