@@ -203,7 +203,7 @@ export default {
             },
             categories: commandHandler.categories
         });
-        if (fs.existsSync(imagePath)) {
+        if (fs.existsSync(imagePath) && text.length < 3000) {
             await sock.sendMessage(chatId, {
                 image: { url: imagePath },
                 caption: text,
