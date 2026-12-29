@@ -203,7 +203,9 @@ export default {
             },
             categories: commandHandler.categories
         });
-        if (fs.existsSync(imagePath) && text.length < 3000) {
+        const long = text.length >= 3000;   // menu long : l'image d'abord, puis le texte complet
+        if (long && fs.existsSync(imagePath)) await sock.sendMessage(chatId, { image: fs.readFileSync(imagePath), caption: '*Menu Ghost*', ...channelInfo }, { quoted: message });
+        if (fs.existsSync(imagePath) && !long) {
             await sock.sendMessage(chatId, {
                 image: { url: imagePath },
                 caption: text,
