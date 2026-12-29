@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ghost Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f9;--panel:#fff;--ink:#0d1b2e;--mut:#55637a;--line:#dde1ea;--acc:#0a6b58;--acc-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111b2d;--ink:#eef2f8;--mut:#9aa8bf;--line:#243250;--acc:#3fd0a4;--acc-ink:#04241b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}main{max-width:520px;margin:auto;padding:28px 18px}h1{font-size:34px;margin:0 0 6px}p{color:var(--mut)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plan{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.25s}
+.plan.on{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 14px 30px -18px var(--acc)}.plan b{display:block;font-size:28px}s{color:var(--mut);font-size:15px}
+label{display:block;font-weight:600;margin:16px 0 6px}input,select{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+#ms label{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;cursor:pointer}#ms input{width:auto}#ms label.on{border-color:var(--acc)}#ms label.off{opacity:.45}.btn2,#go{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:800 17px Manrope,system-ui;cursor:pointer}#go:disabled{opacity:.5}
+#m{font-weight:600;min-height:24px}ul{padding-left:18px;color:var(--mut)}
+</style></head><body><main id="box">
+<h1>Ghost Premium</h1><p>50 commandes professionnelles dans ton WhatsApp.</p>
+<div id="pay">
+<div class="plans"><button class="plan on" data-p="mois">Mensuel<b id="pm">500 F</b>30 jours</button><button class="plan" data-p="an">Annuel<b id="pa">5000 F</b>365 jours</button></div>
+<ul><li>Business plan, étude de marché, pitch</li><li>CV, entretien, devis, facture, contrat</li><li>Marketing, développement, mémoire</li></ul>
+<label for="n">Numéro WhatsApp à activer, avec l’indicatif</label><input id="n" inputmode="numeric" placeholder="22790000000">
+<label for="c">Pays</label><select id="c"></select>
+<label>Moyen de paiement</label><div id="ms"></div>
+<div id="ph"><label for="t">Numéro qui paie, avec l’indicatif</label><input id="t" inputmode="numeric"></div>
+<div id="pre" hidden><label for="o">Code de paiement</label><input id="o" inputmode="numeric"><p id="oh"></p></div>
+<button id="go" disabled>Payer</button></div>
+<p id="m" role="status"></p>
+<div id="code" hidden><label for="k">Code reçu par SMS</label><input id="k" inputmode="numeric"><button id="ok" class="btn2">Confirmer le code</button></div>
+</main><script>
+(function(){
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),plan=(q.get('forfait')||q.get('plan'))==='an'?'an':'mois',server=q.get('server')||'',info=null,net='',intent='';
+function api(a,o){var t=a+(server?'&server='+encodeURIComponent(server):'');return fetch('/api/pay?a='+t,o).then(function(r){if(r.status===404)return fetch('/api/pay/'+a.replace('&','?'),o);return r}).then(function(r){return r.json().then(function(d){d.ok=r.ok;return d})})}
+function post(a,b){return api(a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})}
+function label(){var p=info&&info.plans[plan];$('go').textContent=p?'Payer '+p.price+' F':'Payer';$('go').disabled=!(info&&info.ready&&net)}
+function pick(p){plan=p;intent='';[].forEach.call(document.querySelectorAll('.plan'),function(b){b.classList.toggle('on',b.dataset.p===p)});label()}
+[].forEach.call(document.querySelectorAll('.plan'),function(b){b.onclick=function(){pick(b.dataset.p)}});
+function choose(code){net=code;intent='';var need=code==='orange_ci'||code==='orange_bf';$('pre').hidden=!need;$('oh').textContent=code==='orange_ci'?'Compose #144*82# pour obtenir ton code, puis saisis-le ici.':'Obtiens ton code Orange Money (USSD) avant de payer, puis saisis-le ici.';$('ph').hidden=code==='card'||code==='crypto';label()}
+function methods(){var c=info.countries.filter(function(x){return x.code===$('c').value})[0];$('ms').textContent='';net='';
+c.methods.concat(info.global).forEach(function(m){var l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='net';r.disabled=!!m.off;if(m.off)l.className='off';
+r.onchange=function(){[].forEach.call($('ms').children,function(x){x.classList.remove('on')});l.classList.add('on');choose(m.code)};l.appendChild(r);l.appendChild(document.createTextNode(m.name+(m.off?' (indisponible pour le moment)':'')));$('ms').appendChild(l)});choose('')}
+$('n').value=(q.get('num')||q.get('n')||'').replace(/\D/g,'');$('t').value=$('n').value;pick(plan);
+api('info').then(function(d){info=d;if(!d.countries){$('m').textContent='Le paiement ouvre très bientôt.';return}
+['mois','an'].forEach(function(k){var p=d.plans[k];$(k==='mois'?'pm':'pa').innerHTML=(p.price<p.normal?'<s>'+p.normal+' F</s> ':'')+p.price+' F'});
+d.countries.forEach(function(c){var o=new Option(c.name,c.code);if($('n').value.indexOf(String(c.dial))===0)o.selected=true;$('c').add(o)});$('c').onchange=methods;methods();if(!d.ready)$('m').textContent='Le paiement ouvre très bientôt.';label()}).catch(function(){$('m').textContent='Service indisponible, réessaie dans un instant.'});
+function follow(id){$('pay').hidden=true;var t=setInterval(function(){api('status&id='+encodeURIComponent(id)).then(function(d){
+if(d.status==='SUCCESS'){clearInterval(t);$('code').hidden=true;localStorage.removeItem('ghost-pay');$('m').textContent='Paiement confirmé. Ghost Premium est actif.'}
+if(d.status==='FAILED'){clearInterval(t);$('pay').hidden=false;$('code').hidden=true;intent='';label();$('m').textContent='Paiement refusé. Tu peux réessayer.'}})},4000)}
+if(q.get('merci')){var old=null;try{old=localStorage.getItem('ghost-pay')}catch(e){}$('pay').hidden=true;$('m').textContent='Vérification du paiement…';if(old)follow(old)}
+$('go').onclick=function(){var b=this;b.disabled=true;$('m').textContent='Envoi de la demande…';intent=intent||(Date.now()+'-'+Math.random().toString(36).slice(2,10));
+post('checkout',{number:$('n').value,phone:$('ph').hidden?'':$('t').value,plan:plan,network:net,otp:$('pre').hidden?'':$('o').value,intent:intent}).then(function(d){
+if(!d.id){intent='';label();$('m').textContent=d.error||'Réessaie dans un instant.';return}try{localStorage.setItem('ghost-pay',d.id)}catch(e){}
+if(d.url){location.href=d.url;return}$('m').textContent=d.instructions||'Valide le paiement sur ton téléphone.';follow(d.id);
+if(net==='wizall_sn'){$('code').hidden=false;$('ok').onclick=function(){post('otp',{id:d.id,otp:$('k').value}).then(function(x){$('m').textContent=x.error||'Code envoyé, vérification…'})}}}).catch(function(){label();$('m').textContent='Connexion interrompue, appuie à nouveau.'})};
+})();
+</script><script src="/anniv.js"></script></body></html>

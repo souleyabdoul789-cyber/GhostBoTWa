@@ -1,6 +1,6 @@
 # Manuel vivant des commandes Ghost
 
-Catalogue généré depuis les plugins effectivement chargés : **867 commandes**.
+Catalogue généré depuis les plugins effectivement chargés : **894 commandes**.
 
 Ghost consulte le registre chargé à chaque recherche avec `ghost_search_commands`, puis exécute une commande exacte avec `ghost_run_command`. Les permissions normales sont appliquées ; les actions sensibles exigent une confirmation.
 
@@ -430,6 +430,54 @@ Convertir are en km2
 Convertir are en m2
 - Syntaxe : `!are2m2 <valeur>`
 
+### atm2bar
+Convertir atm en bar
+- Syntaxe : `!atm2bar <valeur>`
+
+### atm2kpa
+Convertir atm en kpa
+- Syntaxe : `!atm2kpa <valeur>`
+
+### atm2pa
+Convertir atm en pa
+- Syntaxe : `!atm2pa <valeur>`
+
+### atm2psi
+Convertir atm en psi
+- Syntaxe : `!atm2psi <valeur>`
+
+### bar2atm
+Convertir bar en atm
+- Syntaxe : `!bar2atm <valeur>`
+
+### bar2kpa
+Convertir bar en kpa
+- Syntaxe : `!bar2kpa <valeur>`
+
+### bar2pa
+Convertir bar en pa
+- Syntaxe : `!bar2pa <valeur>`
+
+### bar2psi
+Convertir bar en psi
+- Syntaxe : `!bar2psi <valeur>`
+
+### cal2joule
+Convertir cal en joule
+- Syntaxe : `!cal2joule <valeur>`
+
+### cal2kcal
+Convertir cal en kcal
+- Syntaxe : `!cal2kcal <valeur>`
+
+### cal2kj
+Convertir cal en kj
+- Syntaxe : `!cal2kj <valeur>`
+
+### cal2wh
+Convertir cal en wh
+- Syntaxe : `!cal2wh <valeur>`
+
 ### cl2gal
 Convertir cl en gal
 - Syntaxe : `!cl2gal <valeur>`
@@ -506,10 +554,6 @@ Convertir ft2 en m2
 Convertir ft en cm
 - Syntaxe : `!ft2cm <valeur>`
 
-### ft2inch
-Convertir ft en inch
-- Syntaxe : `!ft2inch <valeur>`
-
 ### ft2km
 Convertir ft en km
 - Syntaxe : `!ft2km <valeur>`
@@ -525,14 +569,6 @@ Convertir ft en mi
 ### ft2mm
 Convertir ft en mm
 - Syntaxe : `!ft2mm <valeur>`
-
-### ft2nmi
-Convertir ft en nmi
-- Syntaxe : `!ft2nmi <valeur>`
-
-### ft2yd
-Convertir ft en yd
-- Syntaxe : `!ft2yd <valeur>`
 
 ### g2kg
 Convertir g en kg
@@ -634,10 +670,6 @@ Convertir ha en m2
 Convertir inch en cm
 - Syntaxe : `!inch2cm <valeur>`
 
-### inch2ft
-Convertir inch en ft
-- Syntaxe : `!inch2ft <valeur>`
-
 ### inch2km
 Convertir inch en km
 - Syntaxe : `!inch2km <valeur>`
@@ -654,13 +686,21 @@ Convertir inch en mi
 Convertir inch en mm
 - Syntaxe : `!inch2mm <valeur>`
 
-### inch2nmi
-Convertir inch en nmi
-- Syntaxe : `!inch2nmi <valeur>`
+### joule2cal
+Convertir joule en cal
+- Syntaxe : `!joule2cal <valeur>`
 
-### inch2yd
-Convertir inch en yd
-- Syntaxe : `!inch2yd <valeur>`
+### joule2kcal
+Convertir joule en kcal
+- Syntaxe : `!joule2kcal <valeur>`
+
+### joule2kj
+Convertir joule en kj
+- Syntaxe : `!joule2kj <valeur>`
+
+### joule2wh
+Convertir joule en wh
+- Syntaxe : `!joule2wh <valeur>`
 
 ### jour2annee
 Convertir jour en annee
@@ -682,6 +722,22 @@ Convertir jour en sec
 Convertir jour en semaine
 - Syntaxe : `!jour2semaine <valeur>`
 
+### kcal2cal
+Convertir kcal en cal
+- Syntaxe : `!kcal2cal <valeur>`
+
+### kcal2joule
+Convertir kcal en joule
+- Syntaxe : `!kcal2joule <valeur>`
+
+### kcal2kj
+Convertir kcal en kj
+- Syntaxe : `!kcal2kj <valeur>`
+
+### kcal2wh
+Convertir kcal en wh
+- Syntaxe : `!kcal2wh <valeur>`
+
 ### kg2g
 Convertir kg en g
 - Syntaxe : `!kg2g <valeur>`
@@ -701,6 +757,22 @@ Convertir kg en oz
 ### kg2tonne
 Convertir kg en tonne
 - Syntaxe : `!kg2tonne <valeur>`
+
+### kj2cal
+Convertir kj en cal
+- Syntaxe : `!kj2cal <valeur>`
+
+### kj2joule
+Convertir kj en joule
+- Syntaxe : `!kj2joule <valeur>`
+
+### kj2kcal
+Convertir kj en kcal
+- Syntaxe : `!kj2kcal <valeur>`
+
+### kj2wh
+Convertir kj en wh
+- Syntaxe : `!kj2wh <valeur>`
 
 ### km22acre
 Convertir km2 en acre
@@ -781,6 +853,22 @@ Convertir ko en octet
 ### ko2to
 Convertir ko en to
 - Syntaxe : `!ko2to <valeur>`
+
+### kpa2atm
+Convertir kpa en atm
+- Syntaxe : `!kpa2atm <valeur>`
+
+### kpa2bar
+Convertir kpa en bar
+- Syntaxe : `!kpa2bar <valeur>`
+
+### kpa2pa
+Convertir kpa en pa
+- Syntaxe : `!kpa2pa <valeur>`
+
+### kpa2psi
+Convertir kpa en psi
+- Syntaxe : `!kpa2psi <valeur>`
 
 ### l2cl
 Convertir l en cl
@@ -938,10 +1026,6 @@ Convertir mi en m
 Convertir mi en mm
 - Syntaxe : `!mi2mm <valeur>`
 
-### mi2nmi
-Convertir mi en nmi
-- Syntaxe : `!mi2nmi <valeur>`
-
 ### mi2yd
 Convertir mi en yd
 - Syntaxe : `!mi2yd <valeur>`
@@ -1062,14 +1146,6 @@ Convertir ms en noeud
 Convertir nmi en cm
 - Syntaxe : `!nmi2cm <valeur>`
 
-### nmi2ft
-Convertir nmi en ft
-- Syntaxe : `!nmi2ft <valeur>`
-
-### nmi2inch
-Convertir nmi en inch
-- Syntaxe : `!nmi2inch <valeur>`
-
 ### nmi2km
 Convertir nmi en km
 - Syntaxe : `!nmi2km <valeur>`
@@ -1077,18 +1153,6 @@ Convertir nmi en km
 ### nmi2m
 Convertir nmi en m
 - Syntaxe : `!nmi2m <valeur>`
-
-### nmi2mi
-Convertir nmi en mi
-- Syntaxe : `!nmi2mi <valeur>`
-
-### nmi2mm
-Convertir nmi en mm
-- Syntaxe : `!nmi2mm <valeur>`
-
-### nmi2yd
-Convertir nmi en yd
-- Syntaxe : `!nmi2yd <valeur>`
 
 ### noeud2kmh
 Convertir noeud en kmh
@@ -1138,6 +1202,22 @@ Convertir oz en mg
 Convertir oz en tonne
 - Syntaxe : `!oz2tonne <valeur>`
 
+### pa2atm
+Convertir pa en atm
+- Syntaxe : `!pa2atm <valeur>`
+
+### pa2bar
+Convertir pa en bar
+- Syntaxe : `!pa2bar <valeur>`
+
+### pa2kpa
+Convertir pa en kpa
+- Syntaxe : `!pa2kpa <valeur>`
+
+### pa2psi
+Convertir pa en psi
+- Syntaxe : `!pa2psi <valeur>`
+
 ### pinte2cl
 Convertir pinte en cl
 - Syntaxe : `!pinte2cl <valeur>`
@@ -1157,6 +1237,22 @@ Convertir pinte en m3
 ### pinte2ml
 Convertir pinte en ml
 - Syntaxe : `!pinte2ml <valeur>`
+
+### psi2atm
+Convertir psi en atm
+- Syntaxe : `!psi2atm <valeur>`
+
+### psi2bar
+Convertir psi en bar
+- Syntaxe : `!psi2bar <valeur>`
+
+### psi2kpa
+Convertir psi en kpa
+- Syntaxe : `!psi2kpa <valeur>`
+
+### psi2pa
+Convertir psi en pa
+- Syntaxe : `!psi2pa <valeur>`
 
 ### sec2annee
 Convertir sec en annee
@@ -1234,17 +1330,25 @@ Convertir tonne en mg
 Convertir tonne en oz
 - Syntaxe : `!tonne2oz <valeur>`
 
+### wh2cal
+Convertir wh en cal
+- Syntaxe : `!wh2cal <valeur>`
+
+### wh2joule
+Convertir wh en joule
+- Syntaxe : `!wh2joule <valeur>`
+
+### wh2kcal
+Convertir wh en kcal
+- Syntaxe : `!wh2kcal <valeur>`
+
+### wh2kj
+Convertir wh en kj
+- Syntaxe : `!wh2kj <valeur>`
+
 ### yd2cm
 Convertir yd en cm
 - Syntaxe : `!yd2cm <valeur>`
-
-### yd2ft
-Convertir yd en ft
-- Syntaxe : `!yd2ft <valeur>`
-
-### yd2inch
-Convertir yd en inch
-- Syntaxe : `!yd2inch <valeur>`
 
 ### yd2km
 Convertir yd en km
@@ -1254,17 +1358,9 @@ Convertir yd en km
 Convertir yd en m
 - Syntaxe : `!yd2m <valeur>`
 
-### yd2mi
-Convertir yd en mi
-- Syntaxe : `!yd2mi <valeur>`
-
 ### yd2mm
 Convertir yd en mm
 - Syntaxe : `!yd2mm <valeur>`
-
-### yd2nmi
-Convertir yd en nmi
-- Syntaxe : `!yd2nmi <valeur>`
 
 ## download
 
@@ -2705,6 +2801,10 @@ Update bot from git or zip without stopping
 - Syntaxe : `.update [zip_url]`
 - Accès : propriétaire/sudo
 
+### voeux
+Vœux d’anniversaire reçus sur le site (propriétaire)
+- Syntaxe : `!voeux | !voeux ok <n|tout> | !voeux non <n>`
+
 ## premium
 
 ### apidoc
@@ -2850,6 +2950,10 @@ Update bot from git or zip without stopping
 ### pitch
 [Premium] Pitch investisseur
 - Syntaxe : `!pitch <ton sujet ou ton texte>`
+
+### premium — alias : prumuin, abonnement, forfait
+Forfaits Ghost Premium et lien de paiement
+- Syntaxe : `!premium | !premium mois | !premium an | !premium statut`
 
 ### previsionnel
 [Premium] Prévisionnel simplifié
@@ -3118,6 +3222,10 @@ Convert Instagram post/reel to sticker
 ### igsc — alias : igstickercrop, instacrop
 Convert Instagram post/reel to cropped sticker
 - Syntaxe : `.igsc <instagram URL>`
+
+### pack — alias : packstickers, stickerpack
+Créer un pack de stickers avec plusieurs photos et vidéos (4 à 31), le compléter ou le renvoyer
+- Syntaxe : `!pack | !pack liste | !pack envoyer <numéro> | !pack supprimer <numéro> | !pack annuler`
 
 ### quoted — alias : q, fakereply
 Generate a quote sticker from text
