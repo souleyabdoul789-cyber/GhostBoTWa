@@ -1,28 +1,35 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ghost Premium</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f9;--panel:#fff;--ink:#0d1b2e;--mut:#55637a;--line:#dde1ea;--acc:#0a6b58;--acc-ink:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111b2d;--ink:#eef2f8;--mut:#9aa8bf;--line:#243250;--acc:#3fd0a4;--acc-ink:#04241b}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}main{max-width:520px;margin:auto;padding:28px 18px}h1{font-size:34px;margin:0 0 6px}p{color:var(--mut)}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plan{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.25s}
-.plan.on{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 14px 30px -18px var(--acc)}.plan b{display:block;font-size:28px}s{color:var(--mut);font-size:15px}
-label{display:block;font-weight:600;margin:16px 0 6px}input,select{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
-#ms label{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;cursor:pointer}#ms input{width:auto}#ms label.on{border-color:var(--acc)}#ms label.off{opacity:.45}.btn2,#go{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:800 17px Manrope,system-ui;cursor:pointer}#go:disabled{opacity:.5}
-#m{font-weight:600;min-height:24px}ul{padding-left:18px;color:var(--mut)}
-</style></head><body><main id="box">
-<h1>Ghost Premium</h1><p>50 commandes professionnelles dans ton WhatsApp.</p>
-<div id="pay">
-<div class="plans"><button class="plan on" data-p="mois">Mensuel<b id="pm">500 F</b>30 jours</button><button class="plan" data-p="an">Annuel<b id="pa">5000 F</b>365 jours</button></div>
-<ul><li>Business plan, étude de marché, pitch</li><li>CV, entretien, devis, facture, contrat</li><li>Marketing, développement, mémoire</li></ul>
-<label for="n">Numéro WhatsApp à activer, avec l’indicatif</label><input id="n" inputmode="numeric" placeholder="22790000000">
-<label for="c">Pays</label><select id="c"></select>
-<label>Moyen de paiement</label><div id="ms"></div>
+:root{--bg:#f4f5f9;--panel:#fff;--ink:#0d1b2e;--mut:#55637a;--line:#dde1ea;--acc:#0a6b58;--acc-ink:#fff;--soft:#e3f5ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111b2d;--ink:#eef2f8;--mut:#9aa8bf;--line:#243250;--acc:#3fd0a4;--acc-ink:#04241b;--soft:#10322c}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 60% at 50% 0,var(--soft),var(--bg) 70%) no-repeat var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:22px 18px 48px}header{text-align:center}h1{font-size:clamp(34px,9vw,46px);line-height:1.08;margin:6px 0;font-weight:800;letter-spacing:-.02em}p{color:var(--mut);margin:6px 0}
+.ghost{width:190px;max-width:60%}.float{animation:fl 4s ease-in-out infinite}.halo{transform-origin:100px 98px;animation:hl 4s ease-in-out infinite}.spark{animation:tw 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}@keyframes hl{50%{transform:scale(1.12)}}@keyframes tw{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.f{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;animation:in .7s both}.f:nth-child(2){animation-delay:.1s}.f:nth-child(3){animation-delay:.2s}.f:nth-child(4){animation-delay:.3s}
+.f svg{width:30px;height:30px;color:var(--acc);background:var(--soft);border-radius:10px;padding:5px}.f h3{margin:10px 0 4px;font-size:16px}.f p{font-size:13.5px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plan{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px 16px;cursor:pointer;color:inherit;font:inherit;transition:.25s}
+.plan.on{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 18px 36px -20px var(--acc)}.plan b{display:block;font-size:30px;font-weight:800}s{color:var(--mut);font-size:15px}
+.badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(110deg,#f6d365,#f6b93b);color:#2b1d00;font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:4px 18px 20px;margin-top:20px;box-shadow:0 24px 50px -34px #06352c}
+label{display:block;font-weight:600;margin:16px 0 6px}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+#ms label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;transition:.2s}#ms input{width:auto;accent-color:var(--acc)}#ms svg{width:24px;height:24px;color:var(--acc)}#ms label.on{border-color:var(--acc);background:var(--soft)}#ms label.off{opacity:.45}
+.btn2,#go{width:100%;margin-top:18px;padding:17px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:800 17px Manrope,system-ui;cursor:pointer;transition:transform .2s}#go:not(:disabled):hover{transform:translateY(-2px)}#go:disabled{opacity:.5}
+#m{font-weight:600;min-height:24px;text-align:center;color:var(--ink)}.safe{display:flex;gap:8px;justify-content:center;align-items:center;font-size:13px}.safe svg{width:18px;height:18px}a{color:var(--acc)}
+</style></head><body><main id="box"><header><svg class="ghost" viewBox="0 0 200 190" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0a4"/><stop offset="1" stop-color="#0a6b58"/></linearGradient></defs>
+<circle class="halo" cx="100" cy="98" r="82" fill="#3fd0a4" opacity=".14"/><g class="float"><path d="M50 164V92c0-30 22-52 50-52s50 22 50 52v72l-16-12-17 12-17-12-17 12-17-12z" fill="url(#g)"/><ellipse cx="82" cy="96" rx="8" ry="11" fill="#fff"/><ellipse cx="118" cy="96" rx="8" ry="11" fill="#fff"/><path d="M86 120q14 11 28 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M68 34l12 14 20-28 20 28 12-14-6 30H74z" fill="#f6c453"/></g>
+<g class="spark" fill="#f6c453"><path d="M24 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M172 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M178 130l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg><h1>Passe à Ghost Premium</h1><p>Le terminal, les outils pros et la liberté, directement dans ton WhatsApp.</p></header>
+<section class="feats"><article class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l5 6-5 6M12 18h8"/></svg><h3>Terminal Termux</h3><p>Ghost code, installe et déploie sur ton téléphone. Sans quota.</p></article><article class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10m6 10V4m6 16v-7"/></svg><h3>Business</h3><p>Business plan, étude de marché, pitch, tarifs.</p></article><article class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><h3>Documents</h3><p>CV, devis, facture, contrat, mémoire.</p></article><article class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Sans limite Ghost</h3><p>Seules les limites du fournisseur d’IA s’appliquent.</p></article></section>
+<div id="pay"><div class="plans"><button class="plan on" data-p="mois">Mensuel<b id="pm">500 F</b>30 jours</button><button class="plan" data-p="an"><span class="badge">2 mois offerts</span>Annuel<b id="pa">5000 F</b>365 jours</button></div>
+<div class="sheet"><label for="n">Numéro WhatsApp à activer, avec l’indicatif</label><input id="n" inputmode="numeric" placeholder="22790000000">
+<label for="c">Pays</label><select id="c"></select><label>Moyen de paiement</label><div id="ms"></div>
 <div id="ph"><label for="t">Numéro qui paie, avec l’indicatif</label><input id="t" inputmode="numeric"></div>
 <div id="pre" hidden><label for="o">Code de paiement</label><input id="o" inputmode="numeric"><p id="oh"></p></div>
-<button id="go" disabled>Payer</button></div>
-<p id="m" role="status"></p>
-<div id="code" hidden><label for="k">Code reçu par SMS</label><input id="k" inputmode="numeric"><button id="ok" class="btn2">Confirmer le code</button></div>
-</main><script>
+<button id="go" disabled>Payer</button><p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Paiement sécurisé par SasPay</p></div></div>
+<p id="m" role="status"></p><div id="code" hidden><label for="k">Code reçu par SMS</label><input id="k" inputmode="numeric"><button id="ok" class="btn2">Confirmer le code</button></div>
+<p style="text-align:center"><a href="/join">Retour à la connexion</a></p></main>
+<script>
 (function(){
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),plan=(q.get('forfait')||q.get('plan'))==='an'?'an':'mois',server=q.get('server')||'',info=null,net='',intent='';
 function api(a,o){var t=a+(server?'&server='+encodeURIComponent(server):'');return fetch('/api/pay?a='+t,o).then(function(r){if(r.status===404)return fetch('/api/pay/'+a.replace('&','?'),o);return r}).then(function(r){return r.json().then(function(d){d.ok=r.ok;return d})})}
@@ -31,9 +38,10 @@ function label(){var p=info&&info.plans[plan];$('go').textContent=p?'Payer '+p.p
 function pick(p){plan=p;intent='';[].forEach.call(document.querySelectorAll('.plan'),function(b){b.classList.toggle('on',b.dataset.p===p)});label()}
 [].forEach.call(document.querySelectorAll('.plan'),function(b){b.onclick=function(){pick(b.dataset.p)}});
 function choose(code){net=code;intent='';var need=code==='orange_ci'||code==='orange_bf';$('pre').hidden=!need;$('oh').textContent=code==='orange_ci'?'Compose #144*82# pour obtenir ton code, puis saisis-le ici.':'Obtiens ton code Orange Money (USSD) avant de payer, puis saisis-le ici.';$('ph').hidden=code==='card'||code==='crypto';label()}
+function icon(code){var d=code==='card'?'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>':code==='crypto'?'<circle cx="12" cy="12" r="9"/><path d="M9 8h5a2 2 0 010 4H9h5.500a2 2 0 010 4H9zM11 6v2m0 8v2"/>':'<rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/>';var x=document.createElement('span');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+d+'</svg>';return x.firstChild}
 function methods(){var c=info.countries.filter(function(x){return x.code===$('c').value})[0];$('ms').textContent='';net='';
 c.methods.concat(info.global).forEach(function(m){var l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='net';r.disabled=!!m.off;if(m.off)l.className='off';
-r.onchange=function(){[].forEach.call($('ms').children,function(x){x.classList.remove('on')});l.classList.add('on');choose(m.code)};l.appendChild(r);l.appendChild(document.createTextNode(m.name+(m.off?' (indisponible pour le moment)':'')));$('ms').appendChild(l)});choose('')}
+r.onchange=function(){[].forEach.call($('ms').children,function(x){x.classList.remove('on')});l.classList.add('on');choose(m.code)};l.appendChild(r);l.appendChild(icon(m.code));l.appendChild(document.createTextNode(m.name+(m.off?' (indisponible pour le moment)':'')));$('ms').appendChild(l)});choose('')}
 $('n').value=(q.get('num')||q.get('n')||'').replace(/\D/g,'');$('t').value=$('n').value;pick(plan);
 api('info').then(function(d){info=d;if(!d.countries){$('m').textContent='Le paiement ouvre très bientôt.';return}
 ['mois','an'].forEach(function(k){var p=d.plans[k];$(k==='mois'?'pm':'pa').innerHTML=(p.price<p.normal?'<s>'+p.normal+' F</s> ':'')+p.price+' F'});

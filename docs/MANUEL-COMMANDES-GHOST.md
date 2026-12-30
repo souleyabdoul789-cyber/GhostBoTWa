@@ -129,10 +129,6 @@ Tag all non-admin members in the group
 - Syntaxe : `.tagnotadmin`
 - Accès : admin groupe, groupe seulement
 
-### tmx
-Terminal Termux : liaison, demandes en langage naturel, commandes exactes
-- Syntaxe : `!tmx --cn <jeton> | !tmx <demande> | !tmx --cmd <commande> | !tmx status | !tmx log | !tmx --disconnect`
-
 ### unban — alias : pardon
 Unban a user from using the bot
 - Syntaxe : `.unban [@user] or reply to message`
@@ -3002,6 +2998,10 @@ Forfaits Ghost Premium et lien de paiement
 ### tarifs
 [Premium] Grille tarifaire avec raisonnement
 - Syntaxe : `!tarifs <ton sujet ou ton texte>`
+
+### tmx
+Terminal Termux : liaison, demandes en langage naturel, commandes exactes
+- Syntaxe : `!tmx --cn <jeton> | !tmx <demande> | !tmx --cmd <commande> | !tmx status | !tmx log | !tmx --disconnect`
 
 ### traductionpro
 [Premium] Traduction professionnelle soignée

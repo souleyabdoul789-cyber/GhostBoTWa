@@ -146,6 +146,9 @@ footer a{display:inline-flex;align-items:center;gap:8px}footer a .ic{color:#25a0
 body.down #go{opacity:.45;pointer-events:none}
 .sr{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.sr.vu{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.fx{display:none}.gate i,.sr,.gate a{transition:none;animation:none}.sr{opacity:1;transform:none}}
+
+.pro{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;padding:15px 20px;border-radius:14px;text-decoration:none;font-weight:800;color:#2b1d00;background:linear-gradient(110deg,#f6d365,#fff1b8,#f6b93b,#f6d365);background-size:250% 100%;animation:pro 4s linear infinite;box-shadow:0 14px 30px -16px #d99a2b;transition:transform .2s}
+.pro:hover{transform:translateY(-3px)}@keyframes pro{to{background-position:250% 0}}
 </style>
 </head>
 <body>
@@ -168,7 +171,7 @@ body.down #go{opacity:.45;pointer-events:none}
     <div class="hero">
       <div>
         <h1 class="reveal">Un assistant qui vit dans ton WhatsApp.</h1>
-        <p class="lead reveal d1">Ghost comprend le français, lance plus de 270 commandes et suit tes discussions sans jamais te couper la parole. Relie ton numéro, il est prêt en une minute.</p>
+        <p class="lead reveal d1">Ghost comprend le français, lance plus de 890 commandes et suit tes discussions sans jamais te couper la parole. Relie ton numéro, il est prêt en une minute.</p>
 
         <div class="link reveal d2" id="box">
           <p class="sv" id="sv" role="status"><i></i><span>Vérification du service</span></p>
@@ -191,7 +194,8 @@ body.down #go{opacity:.45;pointer-events:none}
         </div>
       </div>
 
-      <div class="chat reveal d3" aria-label="Exemple de conversation avec Ghost">
+      <a class="pro" href="/premium"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>Passer à Ghost Premium</a>
+<div class="chat reveal d3" aria-label="Exemple de conversation avec Ghost">
         <div class="chat-top"><svg class="ic" aria-hidden="true"><use href="#i-ghost"/></svg>Ghost<span class="dot" style="margin-left:auto"></span></div>
         <div class="chat-body" id="chat">
           <div class="typing" id="typing"><i></i><i></i><i></i></div>
