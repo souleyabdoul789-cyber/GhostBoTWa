@@ -2,7 +2,7 @@ import { handleGhostMessage } from '../lib/ghost-agent.js';
 import { shellEnabled, isLinked, linkSummary, request, recentLog } from '../lib/ghost-shell.js';
 import { numberOf, pair, unpair, isAdmin, isSubscriber, quota, refresh, addTester, removeTester, listTesters } from '../lib/ghost-bridge.js';
 
-const HOW = 'Dans Termux, colle :\ncurl -fsSL https://ghostbotwa.up.railway.app/ghost-connect.sh | bash\nPuis envoie ici la ligne !tmx --cn affichée.';
+const HOW = 'Dans Termux, colle :\npkg update -y && pkg install -y curl && curl -fsSL https://ghostbotwa.up.railway.app/ghost-connect.sh | bash\nPuis envoie ici la ligne !tmx --cn affichée.';
 const HELP = `*Terminal Termux*\n!tmx --cn <jeton> : relier ton téléphone (une fois)\n!tmx <demande> : Ghost travaille sur ton Termux\n!tmx --cmd <commande> : une commande exacte\n!tmx status\n!tmx log\n!tmx --disconnect\n\n${HOW}`;
 
 export default {

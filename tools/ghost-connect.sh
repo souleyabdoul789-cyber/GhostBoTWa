@@ -2,8 +2,13 @@
 # Ghost : connecte ce Termux à ton Ghost.   curl -fsSL https://ghostbotwa.up.railway.app/ghost-connect.sh | bash
 set -eu
 GH="$HOME/.ghost"; mkdir -p "$GH"; chmod 700 "$GH"
-command -v node >/dev/null 2>&1 || { pkg update -y && pkg install -y nodejs-lts; }
-command -v tmux >/dev/null 2>&1 || pkg install -y tmux
+# Tout s'installe seul. "</dev/null" empêche pkg d'avaler la suite du script lancé par "curl | bash".
+installer() { pkg install -y -o Dpkg::Options::=--force-confold "$@" </dev/null; }
+if ! command -v node >/dev/null 2>&1 || ! command -v tmux >/dev/null 2>&1; then
+  pkg update -y </dev/null
+  pkg upgrade -y -o Dpkg::Options::=--force-confold </dev/null
+  installer nodejs-lts tmux curl
+fi
 curl -fsSL https://ghostbotwa.up.railway.app/ghost-connector.mjs -o "$GH/connector.mjs"
 if [ ! -s "$GH/token" ]; then
   T=$(LC_ALL=C tr -dc 'A-HJ-NP-Z2-9' </dev/urandom | head -c 16 | sed 's/..../-&/g')
