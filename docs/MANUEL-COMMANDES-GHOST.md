@@ -1,6 +1,6 @@
 # Manuel vivant des commandes Ghost
 
-Catalogue généré depuis les plugins effectivement chargés : **894 commandes**.
+Catalogue généré depuis les plugins effectivement chargés : **897 commandes**.
 
 Ghost consulte le registre chargé à chaque recherche avec `ghost_search_commands`, puis exécute une commande exacte avec `ghost_run_command`. Les permissions normales sont appliquées ; les actions sensibles exigent une confirmation.
 
@@ -549,6 +549,10 @@ Convertir ft2 en m2
 ### ft2cm
 Convertir ft en cm
 - Syntaxe : `!ft2cm <valeur>`
+
+### ft2inch
+Convertir ft en inch
+- Syntaxe : `!ft2inch <valeur>`
 
 ### ft2km
 Convertir ft en km
@@ -2803,6 +2807,10 @@ Vœux d’anniversaire reçus sur le site (propriétaire)
 
 ## premium
 
+### antibug — alias : anti-bug
+[Premium] Protection automatique contre les bots qui bloquent ou plantent les discussions
+- Syntaxe : `!antibug statut | !antibug off | !antibug on | !antibug log`
+
 ### apidoc
 [Premium] Documentation d'API
 - Syntaxe : `!apidoc <ton sujet ou ton texte>`
@@ -2842,6 +2850,10 @@ Vœux d’anniversaire reçus sur le site (propriétaire)
 ### cgv
 [Premium] Trame de conditions de vente à faire relire
 - Syntaxe : `!cgv <ton sujet ou ton texte>`
+
+### chaine — alias : channel, chaîne
+[Premium] Publier ou programmer un message dans une chaîne WhatsApp dont le compte est administrateur
+- Syntaxe : `!chaine <lien ou id @newsletter> <texte> | réponds à une image/vidéo avec !chaine <lien> | !chaine <lien> programme demain 8h <texte> | !chaine liste | !chaine annuler <id>`
 
 ### coachingpro
 [Premium] Plan de progression professionnelle
@@ -2990,6 +3002,10 @@ Forfaits Ghost Premium et lien de paiement
 ### slogan
 [Premium] Slogans de marque
 - Syntaxe : `!slogan <ton sujet ou ton texte>`
+
+### statut — alias : status, story
+[Premium] Publier ou programmer un statut WhatsApp
+- Syntaxe : `!statut <texte> | réponds à une image/vidéo avec !statut | !statut programme demain 8h <texte> | !statut liste | !statut annuler <id>`
 
 ### swot
 [Premium] Analyse SWOT
@@ -3154,10 +3170,6 @@ Script YouTube
 ### sondage
 Sondage avec options
 - Syntaxe : `!sondage <ton sujet ou ton texte>`
-
-### statut
-Statut WhatsApp
-- Syntaxe : `!statut <ton sujet ou ton texte>`
 
 ### tweet
 Publication courte
